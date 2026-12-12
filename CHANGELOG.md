@@ -4,6 +4,13 @@ Registro cronológico das entregas, experimentos visuais e atualizações dos pr
 
 ---
 
+## [2026-12-12] — Portfólio completo
+### Adicionado
+- Página inicial com todos os projetos, canal, motion graphics, artes, linha do tempo e contato.
+- Cartões para Apolo, Estúdio de Mídia, ResumoVideosIA e demos ao vivo.
+
+---
+
 ## [2026-12-12] — Organização GitHub & Hub Ao Vivo
 ### Adicionado
 - Página principal (`index.html`) para publicação no **GitHub Pages** com acesso direto às demos interativas, vídeos e galeria de posts.
