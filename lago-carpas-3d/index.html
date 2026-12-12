@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lago de Carpas Zen 3D · Experiência Interativa (Three.js + GLSL)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #071115;
+    font-family: "Figtree", system-ui, sans-serif;
+    color: #f4efe6;
+    user-select: none;
+  }
+  canvas { display: block; width: 100%; height: 100%; cursor: pointer; }
+
+  .hud-top {
+    position: fixed; top: 22px; left: 26px; right: 26px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    pointer-events: none; z-index: 10;
+  }
+  .title-card {
+    background: rgba(10, 18, 22, 0.48);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    padding: 16px 22px;
+    pointer-events: auto;
+  }
+  .title-card small {
+    display: block;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase; color: #e6b566; margin-bottom: 4px;
+  }
+  .title-card h1 {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400; font-size: 2rem; line-height: 1;
+  }
+  .title-card p { font-size: 0.84rem; color: rgba(244, 239, 230, 0.78); margin-top: 6px; }
+
+  .mood-bar {
+    display: flex; gap: 8px;
+    background: rgba(10, 18, 22, 0.52);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 6px;
+    pointer-events: auto;
+  }
+  .mood-btn {
+    border: 0; background: transparent; color: rgba(244, 239, 230, 0.78);
+    padding: 8px 16px; border-radius: 999px;
+    font: 600 0.82rem/1 "Figtree", sans-serif;
+    cursor: pointer; transition: background 0.2s, color 0.2s;
+  }
+  .mood-btn.active { background: #f4efe6; color: #0c1418; }
+  .mood-btn:hover:not(.active) { color: #fff; }
+
+  .hud-bottom {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: rgba(10, 18, 22, 0.5);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 9px 20px;
+    font-size: 0.82rem; color: rgba(244, 239, 230, 0.85);
+    pointer-events: none; z-index: 10;
+    white-space: nowrap;
+  }
+  .hud-bottom b { color: #e6b566; font-weight: 600; }
+
+  @media (max-width: 680px) {
+    .hud-top { flex-direction: column; gap: 12px; }
+    .hud-bottom { font-size: 0.74rem; padding: 8px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hud-top">
+  <div class="title-card">
+    <small>Three.js · GLSL Water Shader</small>
+    <h1>Lago de Carpas Zen</h1>
+    <p>Clique na água para criar ondas e atrair as carpas.</p>
+  </div>
+  <div class="mood-bar">
+    <button class="mood-btn active" data-mood="morning">Manhã</button>
+    <button class="mood-btn" data-mood="sunset">Pôr do Sol</button>
+    <button class="mood-btn" data-mood="night">Noite</button>
+  </div>
+</div>
+
+<div class="hud-bottom">
+  <b>Clique na água</b> para ondulação · <b>Arraste</b> para girar a câmera · <b>Scroll</b> para zoom
+</div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// --- Renderer & Scene ---
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0d2129);
+scene.fog = new THREE.FogExp2(0x0d2129, 0.038);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 120);
+camera.position.set(0, 11.5, 11.2);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.maxPolarAngle = Math.PI * 0.44;
+controls.minPolarAngle = 0.25;
+controls.minDistance = 6;
+controls.maxDistance = 22;
+controls.target.set(0, -0.3, 0);
+
+// --- Lights ---
+const hemiLight = new THREE.HemisphereLight(0xc8f0ff, 0x162b26, 0.85);
+scene.add(hemiLight);
+
+const sunLight = new THREE.DirectionalLight(0xfff2d6, 2.2);
+sunLight.position.set(8, 14, 6);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(1024, 1024);
+sunLight.shadow.camera.near = 2;
+sunLight.shadow.camera.far = 36;
+sunLight.shadow.camera.left = -12;
+sunLight.shadow.camera.right = 12;
+sunLight.shadow.camera.top = 12;
+sunLight.shadow.camera.bottom = -12;
+scene.add(sunLight);
+
+// --- Pond Floor & River Pebbles ---
+const floorGeo = new THREE.CircleGeometry(14, 64);
+const floorMat = new THREE.MeshStandardMaterial({
+  color: 0x142624,
+  roughness: 0.92,
+  metalness: 0.05
+});
+const floor = new THREE.Mesh(floorGeo, floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -1.65;
+floor.receiveShadow = true;
+scene.add(floor);
+
+// Smooth river stones (instanced for crisp 60fps performance)
+const stoneCount = 130;
+const stoneGeo = new THREE.DodecahedronGeometry(0.45, 2);
+const stoneMat = new THREE.MeshStandardMaterial({ roughness: 0.78, metalness: 0.06 });
+const stones = new THREE.InstancedMesh(stoneGeo, stoneMat, stoneCount);
+stones.receiveShadow = true;
+const dummy = new THREE.Object3D();
+const stoneColors = [0x2a3c39, 0x384644, 0x22302e, 0x454c46, 0x1f2b29];
+let seed = 42;
+function rand() {
+  seed = (seed * 16807) % 2147483647;
+  return (seed - 1) / 2147483646;
+}
+for (let i = 0; i < stoneCount; i++) {
+  const angle = rand() * Math.PI * 2;
+  const radius = Math.sqrt(rand()) * 10.2;
+  const sx = 0.5 + rand() * 1.4;
+  const sy = 0.22 + rand() * 0.45;
+  const sz = 0.5 + rand() * 1.4;
+  dummy.position.set(Math.cos(angle) * radius, -1.6 + sy * 0.35, Math.sin(angle) * radius);
+  dummy.rotation.set(rand() * 0.4, rand() * Math.PI, rand() * 0.4);
+  dummy.scale.set(sx, sy, sz);
+  dummy.updateMatrix();
+  stones.setMatrixAt(i, dummy.matrix);
+  stones.setColorAt(i, new THREE.Color(stoneColors[Math.floor(rand() * stoneColors.length)]));
+}
+scene.add(stones);
+
+// Border boulders + Mossy rocks
+const rockGeo = new THREE.IcosahedronGeometry(1.1, 2);
+const rockMat = new THREE.MeshStandardMaterial({ color: 0x2f3b38, roughness: 0.88 });
+const rockCoords = [
+  [-6.8, -0.7, -4.5, 1.8, 1.1, 1.5],
+  [-7.4, -0.8, 1.2, 1.4, 0.9, 1.6],
+  [6.9, -0.7, -3.2, 1.7, 1.0, 1.4],
+  [6.2, -0.8, 4.6, 1.5, 0.95, 1.3],
+  [-3.8, -0.9, 6.8, 1.6, 0.85, 1.2],
+  [1.4, -0.9, -7.2, 2.0, 1.05, 1.4]
+];
+rockCoords.forEach(([x, y, z, sx, sy, sz]) => {
+  const r = new THREE.Mesh(rockGeo, rockMat);
+  r.position.set(x, y, z);
+  r.scale.set(sx, sy, sz);
+  r.rotation.y = rand() * Math.PI;
+  r.castShadow = true;
+  r.receiveShadow = true;
+  scene.add(r);
+});
+
+// --- Glowing Japanese Stone Lanterns (Toro) ---
+const lanternLights = [];
+const lanternCores = [];
+function createLantern(x, z) {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color: 0x4b524f, roughness: 0.9 });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.62, 0.4, 6), mat);
+  base.position.y = 0.2;
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.9, 6), mat);
+  post.position.y = 0.85;
+  const mid = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.36, 0.22, 6), mat);
+  mid.position.y = 1.4;
+  const coreMat = new THREE.MeshStandardMaterial({
+    color: 0xffd28a,
+    emissive: 0xffa63d,
+    emissiveIntensity: 0.6,
+    roughness: 0.3
+  });
+  const core = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.42, 6), coreMat);
+  core.position.y = 1.72;
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(0.75, 0.42, 6), mat);
+  roof.position.y = 2.1;
+  g.add(base, post, mid, core, roof);
+  g.position.set(x, -0.55, z);
+  scene.add(g);
+
+  const pt = new THREE.PointLight(0xffa94d, 0.6, 12, 1.5);
+  pt.position.set(x, 1.2, z);
+  scene.add(pt);
+  lanternLights.push(pt);
+  lanternCores.push(coreMat);
+}
+createLantern(-5.6, -4.2);
+createLantern(5.5, 3.6);
+
+// --- Lily Pads & Lotus Flowers ---
+const lilyPads = [];
+function createLilyPad(x, z, radius, rotY, hasLotus) {
+  const shape = new THREE.Shape();
+  const gap = 0.28;
+  shape.moveTo(0, 0);
+  shape.absarc(0, 0, radius, gap, Math.PI * 2 - gap, false);
+  shape.lineTo(0, 0);
+  const geo = new THREE.ShapeGeometry(shape, 28);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x2d6a4f,
+    roughness: 0.55,
+    side: THREE.DoubleSide
+  });
+  const pad = new THREE.Mesh(geo, mat);
+  pad.rotation.x = -Math.PI / 2;
+  pad.rotation.z = rotY;
+  pad.position.set(x, 0.03, z);
+  pad.receiveShadow = true;
+  scene.add(pad);
+
+  const group = { mesh: pad, baseY: 0.03, phase: rand() * Math.PI * 2 };
+  if (hasLotus) {
+    const lotus = new THREE.Group();
+    const petalGeo = new THREE.ConeGeometry(0.14, 0.38, 5);
+    const petalMat = new THREE.MeshStandardMaterial({
+      color: 0xffcad4,
+      emissive: 0x521826,
+      emissiveIntensity: 0.25,
+      roughness: 0.4
+    });
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const p = new THREE.Mesh(petalGeo, petalMat);
+      p.position.set(Math.cos(a) * 0.14, 0.12, Math.sin(a) * 0.14);
+      p.rotation.z = -Math.cos(a) * 0.6;
+      p.rotation.x = Math.sin(a) * 0.6;
+      lotus.add(p);
+    }
+    const center = new THREE.Mesh(
+      new THREE.SphereGeometry(0.1, 10, 10),
+      new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0x6b4b00, emissiveIntensity: 0.3 })
+    );
+    center.position.y = 0.12;
+    lotus.add(center);
+    lotus.position.set(x, 0.04, z);
+    scene.add(lotus);
+    group.lotus = lotus;
+  }
+  lilyPads.push(group);
+}
+createLilyPad(-3.4, -2.1, 0.85, 0.4, true);
+createLilyPad(-4.2, -1.0, 0.62, 2.1, false);
+createLilyPad(3.5, -2.8, 0.92, 1.3, true);
+createLilyPad(4.4, -1.7, 0.58, 3.8, false);
+createLilyPad(2.8, 3.2, 0.78, 5.1, true);
+createLilyPad(-2.9, 3.6, 0.7, 0.9, false);
+
+// --- Articulated Koi Fish ---
+const koiList = [];
+const koiPalettes = [
+  { body: 0xff5a2c, accent: 0xfff8f0 }, // Kohaku Orange/White
+  { body: 0xfff8f0, accent: 0xe63946 }, // White/Crimson
+  { body: 0xffb703, accent: 0xfff3c4 }, // Yamabuki Gold
+  { body: 0xfb8500, accent: 0x1d1d1f }, // Hi Utsuri
+  { body: 0xfff8f0, accent: 0xff6b35 }, // Tancho
+  { body: 0xffd166, accent: 0xf4a261 }, // Golden Koi
+  { body: 0xe63946, accent: 0xfff8f0 }  // Crimson Koi
+];
+
+function createKoi(palette, index) {
+  const root = new THREE.Group();
+  const bodyMat = new THREE.MeshStandardMaterial({ color: palette.body, roughness: 0.25, metalness: 0.08 });
+  const accentMat = new THREE.MeshStandardMaterial({ color: palette.accent, roughness: 0.25 });
+  const finMat = new THREE.MeshStandardMaterial({
+    color: palette.accent,
+    transparent: true,
+    opacity: 0.75,
+    side: THREE.DoubleSide
+  });
+
+  // Sculpted tapered segments for organic swimming wave
+  const segments = [];
+  const radii = [0.22, 0.27, 0.24, 0.18, 0.11, 0.06];
+  for (let i = 0; i < radii.length; i++) {
+    const seg = new THREE.Mesh(
+      new THREE.SphereGeometry(radii[i], 14, 12),
+      i === 1 || i === 3 ? accentMat : bodyMat
+    );
+    seg.scale.set(0.85, 0.78, 1.35);
+    seg.position.z = -i * 0.23;
+    seg.castShadow = true;
+    root.add(seg);
+    segments.push(seg);
+  }
+
+  // Flowing tail fin
+  const tailGeo = new THREE.ConeGeometry(0.24, 0.52, 4);
+  const tail = new THREE.Mesh(tailGeo, finMat);
+  tail.rotation.x = Math.PI / 2;
+  tail.scale.set(0.22, 1, 1.2);
+  tail.position.z = -radii.length * 0.23 - 0.1;
+  root.add(tail);
+
+  // Pectoral fins
+  const finGeo = new THREE.CircleGeometry(0.2, 8);
+  const leftFin = new THREE.Mesh(finGeo, finMat);
+  leftFin.rotation.x = -Math.PI / 2;
+  leftFin.position.set(-0.24, -0.04, -0.2);
+  const rightFin = new THREE.Mesh(finGeo, finMat);
+  rightFin.rotation.x = -Math.PI / 2;
+  rightFin.position.set(0.24, -0.04, -0.2);
+  root.add(leftFin, rightFin);
+
+  const scale = 0.78 + rand() * 0.42;
+  root.scale.setScalar(scale);
+
+  const a = (index / koiPalettes.length) * Math.PI * 2;
+  const r = 1.8 + rand() * 3.4;
+  root.position.set(Math.cos(a) * r, -0.58 - rand() * 0.45, Math.sin(a) * r);
+  scene.add(root);
+
+  koiList.push({
+    root,
+    segments,
+    tail,
+    leftFin,
+    rightFin,
+    angle: a + Math.PI / 2,
+    speed: 0.75 + rand() * 0.45,
+    turnRate: (rand() - 0.5) * 0.4,
+    phase: rand() * Math.PI * 2,
+    target: null,
+    targetTimer: 0
+  });
+}
+koiPalettes.forEach((p, idx) => createKoi(p, idx));
+
+// --- Custom GLSL Water Shader with Interactive Ripples ---
+const MAX_RIPPLES = 6;
+const rippleCenters = Array.from({ length: MAX_RIPPLES }, () => new THREE.Vector3(0, 0, -99));
+let rippleIdx = 0;
+
+const waterUniforms = {
+  uTime: { value: 0 },
+  uDeepColor: { value: new THREE.Color(0x0b3942) },
+  uShallowColor: { value: new THREE.Color(0x28787d) },
+  uSkyColor: { value: new THREE.Color(0xbce6f2) },
+  uRipples: { value: rippleCenters }
+};
+
+const waterMat = new THREE.ShaderMaterial({
+  transparent: true,
+  depthWrite: false,
+  uniforms: waterUniforms,
+  vertexShader: `
+    uniform float uTime;
+    uniform vec3 uRipples[${MAX_RIPPLES}];
+    varying vec3 vWorldPos;
+    varying float vRipple;
+
+    void main() {
+      vec4 wp = modelMatrix * vec4(position, 1.0);
+      float wave = sin(wp.x * 1.1 + uTime * 1.2) * 0.018 + cos(wp.z * 1.3 - uTime * 1.0) * 0.018;
+      float rip = 0.0;
+      for (int i = 0; i < ${MAX_RIPPLES}; i++) {
+        float age = uTime - uRipples[i].z;
+        if (age > 0.0 && age < 4.0) {
+          float dist = length(wp.xz - uRipples[i].xy);
+          float ring = sin((dist - age * 2.4) * 7.5) * exp(-dist * 0.55) * exp(-age * 0.95);
+          rip += ring * 0.065;
+        }
+      }
+      wp.y += wave + rip;
+      vWorldPos = wp.xyz;
+      vRipple = rip;
+      gl_Position = projectionMatrix * viewMatrix * wp;
+    }
+  `,
+  fragmentShader: `
+    uniform float uTime;
+    uniform vec3 uDeepColor;
+    uniform vec3 uShallowColor;
+    uniform vec3 uSkyColor;
+    uniform vec3 uRipples[${MAX_RIPPLES}];
+    varying vec3 vWorldPos;
+    varying float vRipple;
+
+    void main() {
+      float dist = length(vWorldPos.xz);
+      // Organic multi-angle caustics (no regular grid)
+      vec2 p = vWorldPos.xz * 0.85;
+      float c1 = sin(p.x * 1.7 + p.y * 1.1 + uTime * 0.9);
+      float c2 = sin(p.x * -1.3 + p.y * 2.1 - uTime * 0.75);
+      float c3 = sin(p.x * 0.6 + p.y * -1.9 + uTime * 1.15);
+      float caustics = smoothstep(0.45, 0.98, (c1 + c2 + c3) / 3.0 * 0.5 + 0.5) * 0.24;
+
+      // Crisp luminous concentric ripple rings
+      float ringGlow = 0.0;
+      for (int i = 0; i < ${MAX_RIPPLES}; i++) {
+        float age = uTime - uRipples[i].z;
+        if (age > 0.0 && age < 3.6) {
+          float rDist = length(vWorldPos.xz - uRipples[i].xy);
+          float front = age * 2.2;
+          float band = exp(-pow((rDist - front) * 3.8, 2.0)) * exp(-age * 0.75);
+          float band2 = exp(-pow((rDist - max(0.0, front - 0.55)) * 4.5, 2.0)) * exp(-age * 0.9) * 0.6;
+          ringGlow += (band + band2);
+        }
+      }
+
+      vec3 viewDir = normalize(cameraPosition - vWorldPos);
+      float fresnel = pow(1.0 - max(dot(viewDir, vec3(0.0, 1.0, 0.0)), 0.0), 3.0);
+
+      vec3 baseCol = mix(uShallowColor, uDeepColor, clamp(dist / 9.5, 0.0, 1.0));
+      vec3 col = mix(baseCol + caustics * uSkyColor, uSkyColor, fresnel * 0.55);
+      col += ringGlow * mix(uSkyColor, vec3(1.0), 0.55) * 0.75;
+
+      float alpha = clamp(0.44 + fresnel * 0.34 + ringGlow * 0.4, 0.40, 0.92);
+      gl_FragColor = vec4(col, alpha);
+    }
+  `
+});
+
+const waterGeo = new THREE.CircleGeometry(11.5, 110);
+waterGeo.rotateX(-Math.PI / 2);
+const water = new THREE.Mesh(waterGeo, waterMat);
+water.position.y = 0;
+scene.add(water);
+
+// --- Drifting Sakura Petals / Night Fireflies ---
+const petalCount = 70;
+const petalPositions = new Float32Array(petalCount * 3);
+for (let i = 0; i < petalCount; i++) {
+  petalPositions[i * 3] = (rand() - 0.5) * 14;
+  petalPositions[i * 3 + 1] = 0.2 + rand() * 5.5;
+  petalPositions[i * 3 + 2] = (rand() - 0.5) * 14;
+}
+const petalGeo = new THREE.BufferGeometry();
+petalGeo.setAttribute("position", new THREE.BufferAttribute(petalPositions, 3));
+// Soft round glow texture for petals / fireflies (no square pixels)
+const ptCanvas = document.createElement("canvas");
+ptCanvas.width = 64; ptCanvas.height = 64;
+const ptCtx = ptCanvas.getContext("2d");
+const ptGrad = ptCtx.createRadialGradient(32, 32, 2, 32, 32, 30);
+ptGrad.addColorStop(0, "rgba(255,255,255,1)");
+ptGrad.addColorStop(0.45, "rgba(255,255,255,0.65)");
+ptGrad.addColorStop(1, "rgba(255,255,255,0)");
+ptCtx.fillStyle = ptGrad;
+ptCtx.fillRect(0, 0, 64, 64);
+const ptTex = new THREE.CanvasTexture(ptCanvas);
+
+const petalMat = new THREE.PointsMaterial({
+  color: 0xffd6e0,
+  map: ptTex,
+  size: 0.24,
+  transparent: true,
+  opacity: 0.9,
+  depthWrite: false
+});
+const petals = new THREE.Points(petalGeo, petalMat);
+scene.add(petals);
+
+// --- Mood Presets ---
+const moods = {
+  morning: {
+    bg: new THREE.Color(0x0d2129),
+    deep: new THREE.Color(0x0b3942),
+    shallow: new THREE.Color(0x28787d),
+    sky: new THREE.Color(0xbce6f2),
+    sunColor: new THREE.Color(0xfff2d6),
+    sunInt: 2.2,
+    hemiInt: 0.85,
+    lanternInt: 0.4,
+    petalColor: new THREE.Color(0xffd6e0)
+  },
+  sunset: {
+    bg: new THREE.Color(0x1f1318),
+    deep: new THREE.Color(0x1e1b30),
+    shallow: new THREE.Color(0x6b3a3a),
+    sky: new THREE.Color(0xffad75),
+    sunColor: new THREE.Color(0xff9452),
+    sunInt: 2.0,
+    hemiInt: 0.62,
+    lanternInt: 1.8,
+    petalColor: new THREE.Color(0xffb5a7)
+  },
+  night: {
+    bg: new THREE.Color(0x050912),
+    deep: new THREE.Color(0x071224),
+    shallow: new THREE.Color(0x122b44),
+    sky: new THREE.Color(0x6c9bd1),
+    sunColor: new THREE.Color(0x88b4ff),
+    sunInt: 0.75,
+    hemiInt: 0.35,
+    lanternInt: 3.6,
+    petalColor: new THREE.Color(0xffe17d)
+  }
+};
+let activeMood = moods.morning;
+
+document.querySelectorAll(".mood-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".mood-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeMood = moods[btn.dataset.mood];
+  });
+});
+
+// --- Click / Tap Interaction (Ripples + Attract Koi) ---
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+const waterPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+const hitPoint = new THREE.Vector3();
+
+let pointerDownPos = { x: 0, y: 0 };
+renderer.domElement.addEventListener("pointerdown", e => {
+  pointerDownPos = { x: e.clientX, y: e.clientY };
+});
+renderer.domElement.addEventListener("pointerup", e => {
+  const dx = e.clientX - pointerDownPos.x;
+  const dy = e.clientY - pointerDownPos.y;
+  if (Math.hypot(dx, dy) > 8) return; // ignore orbit drags
+
+  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  if (raycaster.ray.intersectPlane(waterPlane, hitPoint)) {
+    if (Math.hypot(hitPoint.x, hitPoint.z) < 9.5) {
+      rippleCenters[rippleIdx].set(hitPoint.x, hitPoint.z, waterUniforms.uTime.value);
+      rippleIdx = (rippleIdx + 1) % MAX_RIPPLES;
+      // Gently attract nearest 3 koi
+      koiList.slice(0, 4).forEach(k => {
+        k.target = hitPoint.clone();
+        k.targetTimer = 4.5;
+      });
+    }
+  }
+});
+
+// --- Animation Loop ---
+const timer = new THREE.Timer();
+timer.connect(document);
+
+function animate() {
+  timer.update();
+  const dt = Math.min(timer.getDelta(), 0.05);
+  const t = timer.getElapsed();
+  waterUniforms.uTime.value = t;
+
+  // Smooth mood transitions
+  const lerpK = Math.min(dt * 2.2, 1);
+  scene.background.lerp(activeMood.bg, lerpK);
+  scene.fog.color.lerp(activeMood.bg, lerpK);
+  waterUniforms.uDeepColor.value.lerp(activeMood.deep, lerpK);
+  waterUniforms.uShallowColor.value.lerp(activeMood.shallow, lerpK);
+  waterUniforms.uSkyColor.value.lerp(activeMood.sky, lerpK);
+  sunLight.color.lerp(activeMood.sunColor, lerpK);
+  sunLight.intensity += (activeMood.sunInt - sunLight.intensity) * lerpK;
+  hemiLight.intensity += (activeMood.hemiInt - hemiLight.intensity) * lerpK;
+  petalMat.color.lerp(activeMood.petalColor, lerpK);
+  lanternLights.forEach(l => {
+    l.intensity += (activeMood.lanternInt * (0.92 + Math.sin(t * 5.2) * 0.08) - l.intensity) * lerpK;
+  });
+  lanternCores.forEach(m => {
+    m.emissiveIntensity += (activeMood.lanternInt * 0.65 - m.emissiveIntensity) * lerpK;
+  });
+
+  // Lily pad gentle bob
+  lilyPads.forEach(lp => {
+    const bob = Math.sin(t * 1.4 + lp.phase) * 0.025;
+    lp.mesh.position.y = lp.baseY + bob;
+    if (lp.lotus) lp.lotus.position.y = lp.baseY + 0.01 + bob;
+  });
+
+  // Update Koi swimming physics
+  koiList.forEach(k => {
+    let desiredTurn = k.turnRate;
+    if (k.target && k.targetTimer > 0) {
+      k.targetTimer -= dt;
+      const toX = k.target.x - k.root.position.x;
+      const toZ = k.target.z - k.root.position.z;
+      const targetAngle = Math.atan2(toX, toZ);
+      let diff = targetAngle - k.angle;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+      desiredTurn = Math.max(-1.6, Math.min(1.6, diff * 1.8));
+    } else {
+      const dist = Math.hypot(k.root.position.x, k.root.position.z);
+      if (dist > 4.4) {
+        const inward = Math.atan2(-k.root.position.x, -k.root.position.z);
+        let diff = inward - k.angle;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        desiredTurn = Math.max(-1.4, Math.min(1.4, diff * 1.5));
+      } else {
+        desiredTurn = Math.sin(t * 0.5 + k.phase) * 0.55;
+      }
+    }
+
+    k.angle += desiredTurn * dt;
+    k.root.position.x += Math.sin(k.angle) * k.speed * dt;
+    k.root.position.z += Math.cos(k.angle) * k.speed * dt;
+    k.root.rotation.y = k.angle;
+
+    // Sinusoidal body & tail wiggle
+    const swimFreq = 5.5 * k.speed;
+    k.segments.forEach((seg, idx) => {
+      seg.position.x = Math.sin(t * swimFreq - idx * 0.65 + k.phase) * (idx * 0.028);
+    });
+    k.tail.position.x = Math.sin(t * swimFreq - 3.9 + k.phase) * 0.18;
+    k.tail.rotation.y = Math.sin(t * swimFreq - 4.1 + k.phase) * 0.45;
+    k.leftFin.rotation.z = Math.sin(t * 4 + k.phase) * 0.25;
+    k.rightFin.rotation.z = -Math.sin(t * 4 + k.phase) * 0.25;
+  });
+
+  // Drift petals / fireflies
+  const posAttr = petalGeo.attributes.position;
+  for (let i = 0; i < petalCount; i++) {
+    let y = posAttr.getY(i);
+    let x = posAttr.getX(i);
+    if (activeMood === moods.night) {
+      y += Math.sin(t * 1.5 + i) * 0.008;
+      x += Math.cos(t * 1.1 + i) * 0.008;
+    } else {
+      y -= dt * 0.35;
+      x += Math.sin(t + i) * dt * 0.2;
+      if (y < 0.04) y = 5.2;
+    }
+    posAttr.setXYZ(i, x, y, posAttr.getZ(i));
+  }
+  posAttr.needsUpdate = true;
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+renderer.setAnimationLoop(animate);
+
+window.addEventListener("resize", () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>

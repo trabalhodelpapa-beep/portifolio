@@ -1,0 +1,139 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0d0a08;
+      color: var(--cream, #f7efe2);
+      font-family: "Inter", sans-serif;
+    }
+    #s1-media {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s1-img {
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      display: block;
+    }
+    #s1-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(13, 10, 8, 0.86) 0%, rgba(13, 10, 8, 0.25) 45%, rgba(13, 10, 8, 0.2) 100%),
+        linear-gradient(180deg, rgba(13, 10, 8, 0.55) 0%, transparent 25%, transparent 75%, rgba(13, 10, 8, 0.72) 100%);
+    }
+    #s1-flare {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 52% 46%, rgba(230, 181, 102, 0.22), transparent 52%);
+      mix-blend-mode: screen;
+    }
+    .bar-top,
+    .bar-bot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 84px;
+      background: #080605;
+      z-index: 4;
+    }
+    .bar-top { top: 0; }
+    .bar-bot { bottom: 0; }
+
+    #s1-copy {
+      position: absolute;
+      left: 192px;
+      top: 390px;
+      width: 680px;
+      z-index: 3;
+    }
+    #s1-kicker {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      color: var(--gold, #e6b566);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    #s1-line {
+      width: 96px;
+      height: 2px;
+      background: var(--gold, #e6b566);
+      margin-bottom: 24px;
+      transform-origin: left center;
+    }
+    #s1-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 600;
+      font-size: 92px;
+      line-height: 1.02;
+      color: var(--cream, #f7efe2);
+    }
+    #s1-title em {
+      font-style: italic;
+      color: var(--gold, #e6b566);
+    }
+    #s1-sub {
+      margin-top: 22px;
+      font-size: 30px;
+      font-weight: 400;
+      color: rgba(247, 239, 226, 0.82);
+    }
+    #s1-fade {
+      position: absolute;
+      inset: 0;
+      background: #080605;
+      z-index: 5;
+      pointer-events: none;
+    }
+  </style>
+  <div id="root" data-composition-id="shot1" data-width="1920" data-height="1080">
+    <div id="s1-media" class="clip" data-start="0" data-duration="3.2" data-track-index="0">
+      <img id="s1-img" src="assets/BrasaGrao_Shot01_EspressoPour.jpg" alt="Extração de espresso" />
+      <div id="s1-scrim"></div>
+      <div id="s1-flare"></div>
+    </div>
+    <div id="s1-copy" class="clip" data-start="0" data-duration="3.2" data-track-index="1">
+      <div id="s1-kicker">01 · EXTRAÇÃO</div>
+      <div id="s1-line"></div>
+      <h1 id="s1-title">Torra da <em>manhã</em></h1>
+      <p id="s1-sub">Grãos da Mantiqueira sobre gelo cristal</p>
+    </div>
+    <div id="s1-bars" class="clip" data-start="0" data-duration="3.2" data-track-index="2">
+      <div class="bar-top"></div>
+      <div class="bar-bot"></div>
+    </div>
+    <div id="s1-fade-wrap" class="clip" data-start="0" data-duration="3.2" data-track-index="3">
+      <div id="s1-fade"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Smooth cinematic push-in dolly
+    tl.fromTo(
+      "#s1-img",
+      { scale: 1.03, x: -24, y: 6 },
+      { scale: 1.13, x: 14, y: -8, duration: 3.15, ease: "none" },
+      0
+    );
+    tl.fromTo(
+      "#s1-flare",
+      { opacity: 0.25, x: -60 },
+      { opacity: 0.65, x: 40, duration: 3.1, ease: "power1.inOut" },
+      0
+    );
+    // Open gently from dark espresso (still visible on frame 0)
+    tl.fromTo("#s1-fade", { opacity: 0.45 }, { opacity: 0, duration: 0.45, ease: "power2.out" }, 0);
+    tl.fromTo("#s1-line", { scaleX: 0 }, { scaleX: 1, duration: 0.65, ease: "power3.out" }, 0.15);
+    tl.fromTo("#s1-kicker", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.1);
+    tl.fromTo("#s1-title", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.25);
+    tl.fromTo("#s1-sub", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "power2.out" }, 0.45);
+    // Soft dip to black into shot 2
+    tl.fromTo("#s1-fade", { opacity: 0 }, { opacity: 0.92, duration: 0.35, ease: "power2.in", immediateRender: false }, 2.8);
+    window.__timelines["shot1"] = tl;
+  </script>
+</template>

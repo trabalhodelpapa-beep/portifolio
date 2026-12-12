@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rhuan · Portfólio Criativo (WebGL, 3D & Motion)</title>
+  <style>
+    :root {
+      --bg: #080b12;
+      --surface: #111622;
+      --surface-hover: #171e2e;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #dc2f00;
+      --accent-soft: rgba(220, 47, 0, 0.16);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(220, 47, 0, 0.16), transparent 60%),
+        radial-gradient(800px 500px at 85% 0%, rgba(59, 130, 246, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #ff7b59;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); background: #e83808; }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover { transform: translateY(-2px); background: var(--surface-hover); }
+
+    section { margin-top: 52px; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-note { color: var(--muted); font-size: 0.92rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.18);
+      background: var(--surface-hover);
+    }
+
+    .thumb {
+      height: 160px;
+      background: #0d1320;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-shader {
+      background: radial-gradient(circle at center, #ff6b2b 0%, #7c1d05 26%, #05070d 62%);
+    }
+
+    .thumb-koi {
+      background: radial-gradient(circle at 35% 40%, #14b8a6 0%, #0f3a4a 45%, #071521 100%);
+    }
+
+    .thumb-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(8, 11, 18, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: #f9fafb;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-title { font-size: 1.12rem; font-weight: 700; }
+    .card-desc { color: var(--muted); font-size: 0.92rem; flex: 1; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #d1d5db;
+    }
+
+    .card-link {
+      margin-top: 6px;
+      color: #ff7b59;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .card-link:hover { text-decoration: underline; }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 10px;
+      background: #000;
+      max-height: 260px;
+    }
+
+    .updates {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .update-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .update-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .update-date { color: #ff7b59; font-weight: 600; font-size: 0.9rem; }
+    .update-text { color: #e5e7eb; font-size: 0.95rem; }
+    .update-text span { color: var(--muted); }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer a { color: #ff7b59; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      .update-item { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="eyebrow">Rhuan · Portfólio &amp; Devlog</span>
+      <h1>Experiências Interativas, 3D &amp; Motion Design</h1>
+      <p class="subtitle">
+        Demos ao vivo em WebGL2/GLSL e Three.js, páginas editoriais e vídeos de motion graphics.
+        Tudo organizado com atualizações contínuas no GitHub.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projetos">Ver Demos ao Vivo</a>
+        <a class="btn btn-ghost" href="#videos">Assistir Motion &amp; Vídeos</a>
+        <a class="btn btn-ghost" href="posts/Portfolio_Posts_GaleriaVisual_V1.html">Galeria Social</a>
+        <a class="btn btn-ghost" href="https://github.com/trabalhodelpapa-beep">Perfil no GitHub</a>
+      </div>
+    </header>
+
+    <section id="projetos">
+      <div class="section-head">
+        <h2>Projetos Interativos &amp; Web</h2>
+        <span class="section-note">Clique para abrir a experiência ao vivo</span>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="thumb thumb-shader">
+            <span class="thumb-badge">WebGL2 + GLSL</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Horizonte de Eventos</div>
+            <p class="card-desc">Buraco negro interativo em WebGL2 com lente gravitacional e 3 presets visuais em tempo real.</p>
+            <div class="tags"><span class="tag">WebGL2</span><span class="tag">GLSL</span><span class="tag">Shader</span></div>
+            <a class="card-link" href="./buraco-negro-glsl/">Abrir experiência →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb thumb-koi">
+            <span class="thumb-badge">Three.js + GLSL</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Lago de Carpas Zen 3D</div>
+            <p class="card-desc">Lago interativo em 3D com shader de água, carpas animadas, troca de clima e resposta ao clique.</p>
+            <div class="tags"><span class="tag">Three.js</span><span class="tag">GLSL</span><span class="tag">3D</span></div>
+            <a class="card-link" href="./lago-carpas-3d/">Abrir experiência →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="./cafeteria-brasa-grao/img/Portfolio_Site_CafeCroissant_Hero_V1.jpg" alt="Brasa & Grão" />
+            <span class="thumb-badge">Landing Page</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Brasa &amp; Grão</div>
+            <p class="card-desc">Cafeteria &amp; padaria artesanal com direção editorial, fotografia hero 16:9 e layout responsivo.</p>
+            <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Editorial</span></div>
+            <a class="card-link" href="./cafeteria-brasa-grao/">Abrir site →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="./barbearia-ph/img/demo_barbearia_hero.webp" alt="Barbearia Prumo" />
+            <span class="thumb-badge">Site Completo</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Barbearia Prumo</div>
+            <p class="card-desc">Site institucional com vitrine de cortes, equipe de barbeiros e assets otimizados em WebP.</p>
+            <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">WebP</span></div>
+            <a class="card-link" href="./barbearia-ph/">Abrir site →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="videos">
+      <div class="section-head">
+        <h2>Motion Design &amp; Vídeos</h2>
+        <span class="section-note">Renders finais em MP4</span>
+      </div>
+
+      <div class="video-grid">
+        <div class="video-card">
+          <video controls preload="metadata" src="./videos/Portfolio_Video_ShowreelMotionDesign_16x9_V1.mp4"></video>
+          <div class="card-title">Showreel Motion Design (15s)</div>
+          <p class="card-desc">5 cenas (hook, craft, depth, rhythm, signature) em 1080p 30fps.</p>
+        </div>
+
+        <div class="video-card">
+          <video controls preload="metadata" src="./videos/Portfolio_Video_FilmeBrasaGrao_16x9_V1.mp4"></video>
+          <div class="card-title">Filme Brasa &amp; Grão (16:9)</div>
+          <p class="card-desc">Peça cinematográfica para cafeteria &amp; padaria artesanal.</p>
+        </div>
+
+        <div class="video-card">
+          <video controls preload="metadata" src="./videos/Portfolio_Video_CinemaAuraSerum_Reels_1080x1920_V1.mp4"></video>
+          <div class="card-title">Cinema Aura Serum (Reels)</div>
+          <p class="card-desc">Formato vertical 1080x1920 com direção visual cinematográfica.</p>
+        </div>
+
+        <div class="video-card">
+          <video controls preload="metadata" src="./videos/Portfolio_Video_ReelSmashBurger_V1.mp4"></video>
+          <div class="card-title">Reel Smash Burger</div>
+          <p class="card-desc">Motion dinâmico focado em ritmo e produto.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="atualizacoes">
+      <div class="section-head">
+        <h2>Atualizações Recentes</h2>
+        <span class="section-note"><a href="./CHANGELOG.md" style="color:#ff7b59;text-decoration:none;">Ver CHANGELOG completo →</a></span>
+      </div>
+
+      <div class="updates">
+        <div class="update-item">
+          <div class="update-date">2026-12-12</div>
+          <div class="update-text"><strong>Hub GitHub Pages &amp; Perfil</strong> — <span>publicação da página inicial, README e Changelog do portfólio.</span></div>
+        </div>
+        <div class="update-item">
+          <div class="update-date">2026-12-10</div>
+          <div class="update-text"><strong>Showreel Motion Design (15s)</strong> — <span>render final 1920x1080 30fps com 5 cenas e contraste WCAG AA.</span></div>
+        </div>
+        <div class="update-item">
+          <div class="update-date">2026-12-09</div>
+          <div class="update-text"><strong>Horizonte de Eventos (GLSL)</strong> — <span>verificação nos 3 presets de cor em WebGL2.</span></div>
+        </div>
+        <div class="update-item">
+          <div class="update-date">2026-12-08</div>
+          <div class="update-text"><strong>Lago de Carpas 3D &amp; Brasa &amp; Grão</strong> — <span>shader de água em Three.js e hero 16:9 da cafeteria.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Rhuan · <a href="https://github.com/trabalhodelpapa-beep">github.com/trabalhodelpapa-beep</a></span>
+      <span>Atualizado em Dezembro de 2026</span>
+    </footer>
+  </div>
+</body>
+</html>

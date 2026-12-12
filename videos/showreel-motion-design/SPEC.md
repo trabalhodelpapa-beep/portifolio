@@ -1,0 +1,21 @@
+# SPEC.md — Motion Design Résumé Showreel
+
+GOAL:    Prove senior-level mastery across kinetic typography, vector/bezier rigging, procedural 3D studio lighting, and beat-synced editorial choreography in 15 crisp seconds so a creative director wants to hire immediately.
+OUTPUT:  HyperFrames, 1920 x 1080, 30 fps
+TIME:    15.0 s x 30 fps = 450 frames; 120 BPM (1 beat = 0.50 s = 15 frames exact; 1 bar = 2.00 s = 60 frames; film = 30 beats)
+LOOK:    Grounds by world: warm architectural stone (#EAE5DC with 3% tactile SVG grain), drafting slate (#181A1D with 1px 64px grid), sunlit studio sweep (#DCD8D0 concrete cyclorama), and high-contrast poster slabs (#FF3B00, #141311, #EAE5DC, #2D6BFF).
+         Ink: #141311 on light grounds, #F4F1EA on dark grounds; Accent: International Orange #FF3B00 (and Cobalt #2D6BFF once in Scene 2/4).
+         Display face: Archivo Black 900, 94–240 px (8.7–22% frame height), tracking -0.04em; Secondary: Inter 700/600, 30–44 px; Tool coordinates only: Space Mono 500, 30 px.
+         Mediums: Swiss letterpress print -> SVG Bezier drafting -> Three.js PBR brushed aluminum & matte orange sculpture (metalness 0.85, roughness 0.36) -> Swiss editorial poster cuts -> Clean résumé card.
+         Light and depth: 3D studio warm key light (3200K, upper-left), cool rim light (7500K, rear-right), soft contact shadow, ACESFilmic tone mapping, subtle 5% vignette on cyclorama.
+OBJECTS: 1) Split shutter letterpress block ("DESIGN" / "IN MOTION"); 2) Live SVG cubic-bezier curve with draggable control handles, tangent rods, cursor arrow (4.5% frame height), and morphing spline; 3) Procedural 38-plate Three.js PBR kinetic torsion ribbon on a lit studio cyclorama; 4) Four distinct beat-cut kinetic poster slabs; 5) Clean résumé lockup with drawn hairline rule and studio cursor click.
+MOTION:  Enter: expo.out / power4.out (0.30–0.50 s); Camera & floods: power2.inOut (0.35–0.65 s); Exit / zoom-through: power3.in (0.25–0.38 s); Springs: back.out(1.4) on position/scale only, never opacity. Linear only on continuous studio light orbit (4 deg/s) and procedural wave phase.
+         Staggers: 33 ms (1 frame) per letter, 67 ms per word.
+SHOTS:
+  - Shot 1 [f000–f090, 0.0–3.0s] hook: "DESIGN" splits on a mechanical shutter seam to reveal "IN MOTION" (#FF3B00), then "EVERY / FRAME / INTENTIONAL." lands via distinct wipes/compressions; orange registration dot scales 1 -> 62 (power3.in) to flood the frame.
+  - Shot 2 [f090–f195, 3.0–6.5s] craft: Orange flood wipes to drafting slate (#181A1D); cursor pulls SVG bezier handle P1 from (0.48,0.12) to (0.16,1.00) while a linked spline morphs 1:1 and derivative velocity bars build; cursor clicks central spline ring to iris-dive into 3D.
+  - Shot 3 [f195–f315, 6.5–10.5s] depth: Iris opens into Three.js studio cyclorama (#DCD8D0); camera dives from z=13.5 to z=6.2 while 38 brushed-aluminum & orange PBR blades unfurl in a sine torsion wave under sweeping key/rim lights; sweeps from -32 deg to +18 deg before front orange blade whips across lens.
+  - Shot 4 [f315–f375, 10.5–12.5s] rhythm: 4 exact 120 BPM beat cuts (0.50s / 15 frames each): "KINETIC" (whip-blur) -> "SYSTEMS" (slot-roll) -> "3D WEBGL" (diagonal polygon shear) -> "60 FPS" (scale punch), then opposing horizontal shutters close.
+  - Shot 5 [f375–f450, 12.5–15.0s] signature: Shutters open from #FF3B00 centerline on warm stone (#EAE5DC); "RHUAN" (letter blur-in) + "MOTION DESIGNER" land by 12.95s, hairline draws, cursor clicks "SHOWREEL 2026" mark, and final lockup holds dead still for 2.00s (13.0–15.0s).
+BANNED:  Black/dark-navy voids with small floating elements; glow, bloom, neon, lens flares, glowing orbs, floating dust particles; purple/blue mesh gradients, glassmorphism cards; cream paper + serif + italic accent + "01/02" numbers + decorative corner HUD brackets + pill-shaped chips; everything centered; repeated fade+slide-up; titles drifting after landing; docked corner logo.
+QA:      Check frame 0 (non-empty hook), f045 (Scene 1 title settled), f145 (Scene 2 bezier handle drag + cursor), f255 (Scene 3 PBR 3D sculpture lighting & framing >=50%), f322 & f352 (Scene 4 beat poster legibility), f415 & f445 (Scene 5 held résumé lockup), plus all cut seams (-0.2s/+0.2s) and 360px phone readability.

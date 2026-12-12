@@ -1,0 +1,140 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b0c10;
+      color: #ffffff;
+      font-family: "Inter", sans-serif;
+    }
+    #cta-bg-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #cta-bg {
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      object-position: center 45%;
+      display: block;
+    }
+    #cta-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 11, 16, 0.78) 0%,
+        rgba(10, 11, 16, 0.48) 45%,
+        rgba(10, 11, 16, 0.94) 100%
+      );
+    }
+    #cta-safe {
+      position: absolute;
+      left: 88px;
+      right: 136px;
+      top: 276px;
+      bottom: 610px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #cta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #cta-brand {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 36px;
+      color: var(--lemon, #ffe14a);
+      letter-spacing: 0.04em;
+    }
+    #cta-amostra {
+      border: 3px solid rgba(255, 255, 255, 0.8);
+      background: rgba(0, 0, 0, 0.45);
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.1em;
+    }
+    #cta-card {
+      background: var(--lemon, #ffe14a);
+      color: #000000;
+      border: 5px solid #000000;
+      border-radius: 30px;
+      box-shadow: 16px 16px 0 #000000;
+      padding: 46px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    #cta-kicker {
+      align-self: flex-start;
+      background: #000000;
+      color: var(--lemon, #ffe14a);
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.05em;
+    }
+    #cta-headline {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 64px;
+      line-height: 1.02;
+    }
+    #cta-phone {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 56px;
+      letter-spacing: -0.01em;
+    }
+    #cta-sub {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1c1d22;
+    }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="cta-bg-wrap" class="clip" data-start="0" data-duration="3" data-track-index="0">
+      <img id="cta-bg" src="assets/Portfolio_Posts_FotoBurgerPop_V1.jpg" alt="Smash Burger CTA" />
+      <div id="cta-scrim"></div>
+    </div>
+    <div id="cta-safe" class="clip" data-start="0" data-duration="3" data-track-index="1">
+      <div id="cta-top">
+        <div id="cta-brand" data-var-text="brand">BRUTAL SMASH</div>
+        <div id="cta-amostra">AMOSTRA</div>
+      </div>
+      <div id="cta-card">
+        <div id="cta-kicker">PEÇA SEM TAXA DE APP</div>
+        <h2 id="cta-headline">CHAMA NO WHATSAPP</h2>
+        <div id="cta-phone" data-var-text="phone">(31) 99999-0000</div>
+        <p id="cta-sub">Entrega quentinha em até 35 min</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#cta-bg",
+      { scale: 1.0, y: 0 },
+      { scale: 1.07, y: -14, duration: 2.9, ease: "power1.out" },
+      0
+    );
+    tl.fromTo(
+      "#cta-card",
+      { y: 90, opacity: 0, scale: 0.94 },
+      { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.4)" },
+      0.1
+    );
+    tl.fromTo(
+      "#cta-kicker",
+      { scale: 0.92 },
+      { scale: 1.04, duration: 0.35, ease: "power2.out" },
+      0.7
+    );
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

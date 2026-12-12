@@ -1,0 +1,687 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  data-composition-variables='[
+    {"id":"brand","type":"string","label":"Marca","default":"AURA"},
+    {"id":"subtitle","type":"string","label":"Categoria","default":"Sérum Facial Botânico"},
+    {"id":"cta","type":"string","label":"Chamada","default":"PEÇA NO LINK DA BIO"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js"
+        }
+      }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0d0a08;
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0d0a08;
+      }
+      #gl {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        display: block;
+      }
+      #overlay {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 5;
+      }
+      /* Editorial Cinema Typography Layer (driven deterministically by timeline t) */
+      .cin-block {
+        position: absolute;
+        left: 96px;
+        right: 96px;
+        opacity: 0;
+        color: #f7efe2;
+      }
+      .cin-line {
+        width: 84px;
+        height: 3px;
+        background: #e6b566;
+        margin-bottom: 18px;
+      }
+      .cin-serif {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 500;
+        line-height: 1.04;
+      }
+      .cin-serif em {
+        font-style: italic;
+        color: #e6b566;
+      }
+      #t-hero-top {
+        top: 230px;
+        text-align: center;
+      }
+      #t-hero-top .wordmark {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 132px;
+        letter-spacing: 0.24em;
+        padding-left: 0.24em;
+        color: #f7efe2;
+        text-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+      }
+      #t-hero-bot {
+        bottom: 290px;
+        text-align: left;
+      }
+      #t-hero-bot .cin-serif { font-size: 62px; }
+      #t-hero-bot .sub { font-size: 30px; color: rgba(247, 239, 226, 0.78); margin-top: 10px; }
+
+      #t-drop {
+        top: 290px;
+        text-align: left;
+      }
+      #t-drop .cin-serif { font-size: 66px; }
+      #t-drop .sub { font-size: 30px; color: #e6b566; margin-top: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+
+      #t-sun {
+        bottom: 280px;
+        text-align: left;
+      }
+      #t-sun .cin-serif { font-size: 74px; }
+      #t-sun .sub { font-size: 30px; color: rgba(247, 239, 226, 0.85); margin-top: 12px; }
+
+      #t-final {
+        top: 230px;
+        bottom: 260px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        text-align: center;
+      }
+      #t-final .wordmark {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 138px;
+        letter-spacing: 0.24em;
+        padding-left: 0.24em;
+        color: #f7efe2;
+      }
+      #t-final .cat {
+        font-family: "Playfair Display", Georgia, serif;
+        font-style: italic;
+        font-size: 46px;
+        color: #e6b566;
+        margin-top: 8px;
+      }
+      #t-final .cta-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+      #t-final .cta-bar {
+        border-top: 2px solid #e6b566;
+        border-bottom: 2px solid #e6b566;
+        padding: 18px 42px;
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        color: #f7efe2;
+        background: rgba(13, 10, 8, 0.45);
+      }
+      #t-final .note {
+        font-size: 28px;
+        color: rgba(247, 239, 226, 0.65);
+      }
+      #vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at 50% 48%, transparent 52%, rgba(8, 6, 4, 0.68) 100%);
+        pointer-events: none;
+        z-index: 4;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="12"
+      data-width="1080"
+      data-height="1920"
+    >
+      <canvas id="gl" width="1080" height="1920" class="clip" data-start="0" data-duration="12" data-track-index="0"></canvas>
+      <div id="vignette" class="clip" data-start="0" data-duration="12" data-track-index="1"></div>
+
+      <div id="overlay" class="clip" data-start="0" data-duration="12" data-track-index="2">
+        <div id="t-hero-top" class="cin-block">
+          <div class="wordmark" data-var-text="brand">AURA</div>
+        </div>
+        <div id="t-hero-bot" class="cin-block">
+          <div class="cin-line"></div>
+          <div class="cin-serif"><em>Sérum botânico</em></div>
+          <div class="sub">Vidro âmbar · Proteção UV</div>
+        </div>
+
+        <div id="t-drop" class="cin-block">
+          <div class="cin-line"></div>
+          <div class="cin-serif">Cada gota,<br><em>luz pura</em></div>
+          <div class="sub">Conta-gotas de precisão</div>
+        </div>
+
+        <div id="t-sun" class="cin-block">
+          <div class="cin-line"></div>
+          <div class="cin-serif"><em>10%</em> Vitamina C</div>
+          <div class="sub">Ácido hialurônico · Toque seco</div>
+        </div>
+
+        <div id="t-final" class="cin-block">
+          <div>
+            <div class="wordmark" data-var-text="brand">AURA</div>
+            <div class="cat" data-var-text="subtitle">Sérum Facial Botânico</div>
+          </div>
+          <div class="cta-wrap">
+            <div class="cta-bar" data-var-text="cta">PEÇA NO LINK DA BIO</div>
+            <div class="note">*Exemplo: produto fictício</div>
+          </div>
+        </div>
+      </div>
+
+      <audio
+        id="sfx"
+        class="clip"
+        src="assets/aura_soundtrack.wav"
+        data-start="0"
+        data-duration="12"
+        data-volume="0.95"
+        data-track-index="3"
+      ></audio>
+    </div>
+
+    <script type="module">
+      import * as THREE from "three";
+
+      const W = 1080, H = 1920;
+      const canvas = document.getElementById("gl");
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        preserveDrawingBuffer: true,
+        powerPreference: "high-performance"
+      });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.22;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0c1114);
+      scene.fog = new THREE.FogExp2(0x0c1114, 0.045);
+
+      const camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 100);
+
+      // --- Procedural Studio Environment Map (crisp specular softbox reflections on glass!) ---
+      const envCanvas = document.createElement("canvas");
+      envCanvas.width = 512; envCanvas.height = 256;
+      const ectx = envCanvas.getContext("2d");
+      const egrad = ectx.createLinearGradient(0, 0, 0, 256);
+      egrad.addColorStop(0, "#242c34");
+      egrad.addColorStop(0.5, "#11100f");
+      egrad.addColorStop(1, "#080605");
+      ectx.fillStyle = egrad;
+      ectx.fillRect(0, 0, 512, 256);
+      // Warm & cool vertical studio softbox strips
+      ectx.fillStyle = "rgba(255, 224, 175, 0.95)";
+      ectx.fillRect(70, 20, 44, 190);
+      ectx.fillStyle = "rgba(255, 245, 230, 0.85)";
+      ectx.fillRect(295, 16, 26, 200);
+      ectx.fillStyle = "rgba(165, 210, 235, 0.55)";
+      ectx.fillRect(420, 30, 38, 175);
+      const envTex = new THREE.CanvasTexture(envCanvas);
+      envTex.mapping = THREE.EquirectangularReflectionMapping;
+      envTex.colorSpace = THREE.SRGBColorSpace;
+      scene.environment = envTex;
+
+      // --- Lights ---
+      const keyLight = new THREE.DirectionalLight(0xffdfb0, 3.2);
+      keyLight.position.set(4.5, 6.5, 5.5);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.SpotLight(0xffe0a3, 18, 24, Math.PI / 4, 0.65);
+      rimLight.position.set(-4.5, 5.2, -3.8);
+      scene.add(rimLight);
+
+      const fillLight = new THREE.PointLight(0x9ec5d8, 4.5, 18);
+      fillLight.position.set(-4.2, 2.5, 3.5);
+      scene.add(fillLight);
+
+      const glowLight = new THREE.PointLight(0xf2a649, 2.5, 10);
+      glowLight.position.set(0.2, 1.5, 1.8);
+      scene.add(glowLight);
+
+      const ambLight = new THREE.AmbientLight(0x3a322c, 0.8);
+      scene.add(ambLight);
+
+      // --- Sculpted 3D Product: AURA Amber Glass Dropper Bottle ---
+      const bottleGroup = new THREE.Group();
+      scene.add(bottleGroup);
+
+      // Lathe profile for luxury apothecary dropper bottle
+      const bodyPts = [
+        new THREE.Vector2(0.0, 0.0),
+        new THREE.Vector2(0.76, 0.0),
+        new THREE.Vector2(0.84, 0.09),
+        new THREE.Vector2(0.86, 0.24),
+        new THREE.Vector2(0.86, 1.72),
+        new THREE.Vector2(0.82, 1.98),
+        new THREE.Vector2(0.62, 2.18),
+        new THREE.Vector2(0.36, 2.34),
+        new THREE.Vector2(0.34, 2.66),
+        new THREE.Vector2(0.29, 2.68)
+      ];
+      const glassGeo = new THREE.LatheGeometry(bodyPts, 72);
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x8c3c0e,
+        roughness: 0.07,
+        metalness: 0.04,
+        transmission: 0.62,
+        thickness: 0.9,
+        ior: 1.52,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.05,
+        attenuationColor: new THREE.Color(0xc96418),
+        attenuationDistance: 0.85
+      });
+      const glassBody = new THREE.Mesh(glassGeo, glassMat);
+      glassBody.castShadow = true;
+      glassBody.receiveShadow = true;
+      bottleGroup.add(glassBody);
+
+      // Golden serum liquid glowing inside the bottle
+      const liquidPts = [
+        new THREE.Vector2(0.0, 0.14),
+        new THREE.Vector2(0.74, 0.14),
+        new THREE.Vector2(0.76, 1.62),
+        new THREE.Vector2(0.0, 1.62)
+      ];
+      const liquidGeo = new THREE.LatheGeometry(liquidPts, 56);
+      const liquidMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf4a836,
+        emissive: 0x6e3406,
+        emissiveIntensity: 0.55,
+        roughness: 0.12,
+        metalness: 0.05,
+        transparent: true,
+        opacity: 0.92
+      });
+      const liquidMesh = new THREE.Mesh(liquidGeo, liquidMat);
+      bottleGroup.add(liquidMesh);
+
+      // Crisp embossed vertical & front brand label texture on bottle
+      const lblCanvas = document.createElement("canvas");
+      lblCanvas.width = 1024; lblCanvas.height = 512;
+      const lctx = lblCanvas.getContext("2d");
+      lctx.fillStyle = "#f4ecdf";
+      lctx.fillRect(0, 0, 1024, 512);
+      // Subtle paper fiber lines
+      lctx.strokeStyle = "rgba(120, 95, 70, 0.08)";
+      for (let y = 0; y < 512; y += 8) {
+        lctx.beginPath(); lctx.moveTo(0, y); lctx.lineTo(1024, y); lctx.stroke();
+      }
+      // Gold thin frame
+      lctx.strokeStyle = "#b8843b";
+      lctx.lineWidth = 4;
+      lctx.strokeRect(24, 24, 976, 464);
+      // Centered brand typography
+      lctx.fillStyle = "#181410";
+      lctx.textAlign = "center";
+      lctx.font = "600 94px Georgia, serif";
+      lctx.fillText("A U R A", 512, 215);
+      lctx.fillStyle = "#9c6621";
+      lctx.font = "600 28px sans-serif";
+      lctx.fillText("SÉRUM FACIAL BOTÂNICO", 512, 278);
+      lctx.fillStyle = "#5c5045";
+      lctx.font = "500 24px sans-serif";
+      lctx.fillText("VITAMINA C 10% · ÁCIDO HIALURÔNICO", 512, 345);
+      lctx.fillText("30 ML · 1.0 FL OZ", 512, 415);
+
+      const labelTex = new THREE.CanvasTexture(lblCanvas);
+      labelTex.colorSpace = THREE.SRGBColorSpace;
+      const labelGeo = new THREE.CylinderGeometry(0.868, 0.868, 1.18, 72, 1, true, -Math.PI * 0.42, Math.PI * 0.84);
+      const labelMat = new THREE.MeshStandardMaterial({
+        map: labelTex,
+        roughness: 0.72,
+        metalness: 0.04
+      });
+      const labelMesh = new THREE.Mesh(labelGeo, labelMat);
+      labelMesh.position.y = 0.98;
+      bottleGroup.add(labelMesh);
+
+      // Glass neck threads (visible when dropper unscrews!)
+      const threadMat = new THREE.MeshPhysicalMaterial({ color: 0xa04a16, roughness: 0.14, transmission: 0.5, ior: 1.5 });
+      for (let i = 0; i < 3; i++) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.355, 0.022, 10, 48), threadMat);
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = 2.42 + i * 0.085;
+        bottleGroup.add(ring);
+      }
+
+      // --- Animated Dropper Cap + Glass Pipette Assembly ---
+      const dropperGroup = new THREE.Group();
+      bottleGroup.add(dropperGroup);
+
+      // Matte black ribbed collar
+      const collarMat = new THREE.MeshStandardMaterial({ color: 0x151414, roughness: 0.42, metalness: 0.15 });
+      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.41, 0.41, 0.42, 48), collarMat);
+      collar.position.y = 2.58;
+      dropperGroup.add(collar);
+
+      // Gold metallic accent ring
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xe3b15c, roughness: 0.22, metalness: 0.92 });
+      const goldBand = new THREE.Mesh(new THREE.CylinderGeometry(0.422, 0.422, 0.06, 48), goldMat);
+      goldBand.position.y = 2.39;
+      dropperGroup.add(goldBand);
+
+      // Rubber bulb
+      const bulbPts = [
+        new THREE.Vector2(0.24, 2.78),
+        new THREE.Vector2(0.24, 3.24),
+        new THREE.Vector2(0.18, 3.44),
+        new THREE.Vector2(0.0, 3.50)
+      ];
+      const bulbMat = new THREE.MeshStandardMaterial({ color: 0x1a1919, roughness: 0.65, metalness: 0.05 });
+      const bulb = new THREE.Mesh(new THREE.LatheGeometry(bulbPts, 40), bulbMat);
+      dropperGroup.add(bulb);
+
+      // Clear glass pipette tube extending down from the cap
+      const pipMat = new THREE.MeshPhysicalMaterial({
+        color: 0xfff4e0,
+        roughness: 0.06,
+        transmission: 0.85,
+        ior: 1.48,
+        thickness: 0.2
+      });
+      const pipette = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.052, 1.65, 24), pipMat);
+      pipette.position.y = 1.62;
+      dropperGroup.add(pipette);
+
+      // Golden serum column inside pipette
+      const pipLiq = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.062, 0.04, 0.82, 20),
+        new THREE.MeshStandardMaterial({ color: 0xf7b74a, emissive: 0x8a4508, emissiveIntensity: 0.7, roughness: 0.1 })
+      );
+      pipLiq.position.y = 1.24;
+      dropperGroup.add(pipLiq);
+
+      // Luminous Falling Golden Droplet
+      const dropPts = [
+        new THREE.Vector2(0.0, 0.0),
+        new THREE.Vector2(0.075, 0.04),
+        new THREE.Vector2(0.095, 0.11),
+        new THREE.Vector2(0.055, 0.21),
+        new THREE.Vector2(0.0, 0.30)
+      ];
+      const dropMat = new THREE.MeshPhysicalMaterial({
+        color: 0xffc65c,
+        emissive: 0xc2650e,
+        emissiveIntensity: 0.85,
+        roughness: 0.05,
+        metalness: 0.1,
+        clearcoat: 1.0
+      });
+      const droplet = new THREE.Mesh(new THREE.LatheGeometry(dropPts, 28), dropMat);
+      droplet.visible = false;
+      bottleGroup.add(droplet);
+
+      // --- 3D Physical Environment: Travertine Pedestal + Reflective Water Floor ---
+      const travCanvas = document.createElement("canvas");
+      travCanvas.width = 512; travCanvas.height = 512;
+      const tctx = travCanvas.getContext("2d");
+      tctx.fillStyle = "#cbbba3";
+      tctx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 650; i++) {
+        const y = (i * 73) % 512;
+        const x = (i * 197) % 512;
+        tctx.fillStyle = i % 2 === 0 ? "rgba(130, 112, 92, 0.18)" : "rgba(248, 240, 226, 0.2)";
+        tctx.fillRect(x, y, 36 + (i % 55), 3 + (i % 5));
+      }
+      const travTex = new THREE.CanvasTexture(travCanvas);
+      travTex.wrapS = travTex.wrapT = THREE.RepeatWrapping;
+      travTex.colorSpace = THREE.SRGBColorSpace;
+
+      const plinthMat = new THREE.MeshStandardMaterial({
+        map: travTex,
+        roughness: 0.78,
+        metalness: 0.02
+      });
+      const plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.62, 0.65, 64), plinthMat);
+      plinth.position.y = -0.325;
+      plinth.receiveShadow = true;
+      scene.add(plinth);
+
+      // Dark mirror water pool around the pedestal
+      const floorMat = new THREE.MeshStandardMaterial({
+        color: 0x0b1216,
+        roughness: 0.12,
+        metalness: 0.65
+      });
+      const waterFloor = new THREE.Mesh(new THREE.CircleGeometry(24, 64), floorMat);
+      waterFloor.rotation.x = -Math.PI / 2;
+      waterFloor.position.y = -0.64;
+      waterFloor.receiveShadow = true;
+      scene.add(waterFloor);
+
+      // Botanical Golden Mist / Dust Particles (deterministic positions!)
+      const pCount = 110;
+      const pPos = new Float32Array(pCount * 3);
+      const pBase = [];
+      for (let i = 0; i < pCount; i++) {
+        const s1 = Math.sin(i * 12.9898) * 43758.5453;
+        const s2 = Math.sin(i * 78.233) * 43758.5453;
+        const s3 = Math.sin(i * 37.719) * 43758.5453;
+        const rx = (s1 - Math.floor(s1) - 0.5) * 9.0;
+        const ry = (s2 - Math.floor(s2)) * 5.8 - 0.2;
+        const rz = (s3 - Math.floor(s3) - 0.5) * 7.0 - 1.0;
+        pBase.push([rx, ry, rz]);
+        pPos[i * 3] = rx; pPos[i * 3 + 1] = ry; pPos[i * 3 + 2] = rz;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+      const dotC = document.createElement("canvas");
+      dotC.width = 64; dotC.height = 64;
+      const dctx = dotC.getContext("2d");
+      const dg = dctx.createRadialGradient(32, 32, 2, 32, 32, 30);
+      dg.addColorStop(0, "rgba(255, 222, 162, 1)");
+      dg.addColorStop(0.5, "rgba(255, 200, 120, 0.45)");
+      dg.addColorStop(1, "rgba(255, 200, 120, 0)");
+      dctx.fillStyle = dg; dctx.fillRect(0, 0, 64, 64);
+      const pMat = new THREE.PointsMaterial({
+        map: new THREE.CanvasTexture(dotC),
+        size: 0.16,
+        transparent: true,
+        opacity: 0.72,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      const particles = new THREE.Points(pGeo, pMat);
+      scene.add(particles);
+
+      // --- Helpers ---
+      const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const smooth = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+      const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+
+      const elHeroTop = document.getElementById("t-hero-top");
+      const elHeroBot = document.getElementById("t-hero-bot");
+      const elDrop = document.getElementById("t-drop");
+      const elSun = document.getElementById("t-sun");
+      const elFinal = document.getElementById("t-final");
+
+      // --- Pure Deterministic Render Function for Time t ∈ [0, 12] ---
+      function renderAt(t) {
+        // Default states
+        dropperGroup.position.set(0, 0, 0);
+        dropperGroup.rotation.set(0, 0, 0);
+        droplet.visible = false;
+        bottleGroup.rotation.y = 0;
+
+        // Ambient particles gentle drift
+        const pa = pGeo.attributes.position;
+        for (let i = 0; i < pCount; i++) {
+          const [bx, by, bz] = pBase[i];
+          pa.setXYZ(
+            i,
+            bx + Math.sin(t * 0.7 + i) * 0.18,
+            by + Math.cos(t * 0.55 + i * 0.7) * 0.22,
+            bz
+          );
+        }
+        pa.needsUpdate = true;
+
+        // Typography opacities (strictly per shot)
+        elHeroTop.style.opacity = smooth(2.25, 2.7, t) * (1 - smooth(4.0, 4.35, t));
+        elHeroBot.style.opacity = smooth(2.4, 2.85, t) * (1 - smooth(4.0, 4.35, t));
+        elDrop.style.opacity = smooth(4.65, 5.1, t) * (1 - smooth(6.45, 6.75, t));
+        elSun.style.opacity = smooth(7.0, 7.45, t) * (1 - smooth(8.65, 8.95, t));
+        elFinal.style.opacity = smooth(9.75, 10.3, t);
+
+        // --- 6 REAL 3D CINEMA SHOTS ---
+        if (t < 2.2) {
+          // SHOT 1: Macro Glass Orbit (0.0 – 2.2s)
+          const p = t / 2.2;
+          scene.background.setHex(0x0b1014);
+          scene.fog.color.setHex(0x0b1014);
+          keyLight.color.setHex(0xffdfb0);
+          keyLight.intensity = 3.4;
+          rimLight.intensity = 22;
+          const ang = lerp(-0.65, 0.18, easeOut(p));
+          const rad = lerp(2.55, 2.95, p);
+          camera.fov = 28;
+          camera.position.set(Math.sin(ang) * rad, lerp(1.05, 1.48, p), Math.cos(ang) * rad);
+          camera.lookAt(0, lerp(1.0, 1.32, p), 0);
+        } else if (t < 4.4) {
+          // SHOT 2: Hero Pedestal Pull-Back Reveal (2.2 – 4.4s)
+          const p = (t - 2.2) / 2.2;
+          scene.background.setHex(0x0e1920);
+          scene.fog.color.setHex(0x0e1920);
+          keyLight.color.setHex(0xffe7c2);
+          keyLight.intensity = 3.2;
+          rimLight.intensity = 18;
+          camera.fov = 35;
+          const ang = lerp(0.18, -0.16, p);
+          const dist = lerp(8.4, 9.6, easeOut(p));
+          camera.position.set(Math.sin(ang) * dist, lerp(1.75, 2.05, p), Math.cos(ang) * dist);
+          camera.lookAt(0, 1.55, 0);
+        } else if (t < 6.8) {
+          // SHOT 3: Mechanical Action — Dropper Unscrews + Falling Golden Droplet (4.4 – 6.8s)
+          const p = (t - 4.4) / 2.4;
+          scene.background.setHex(0x160f0b);
+          scene.fog.color.setHex(0x160f0b);
+          keyLight.color.setHex(0xffca80);
+          keyLight.intensity = 3.6;
+          rimLight.intensity = 24;
+          camera.fov = 30;
+          camera.position.set(lerp(0.85, 0.25, p), lerp(3.25, 3.55, p), lerp(4.45, 4.95, p));
+          camera.lookAt(0, lerp(2.95, 3.2, p), 0);
+
+          // Unscrew rotation + smooth vertical lift
+          const unscrew = smooth(0.05, 0.35, p);
+          const lift = smooth(0.18, 0.62, p);
+          dropperGroup.rotation.y = unscrew * Math.PI * 2.5;
+          dropperGroup.position.y = lift * 2.25;
+
+          // Golden droplet forms & falls cleanly from pipette tip above neck
+          const dropPhase = clamp((p - 0.48) / 0.42);
+          if (dropPhase > 0 && dropPhase < 1) {
+            droplet.visible = true;
+            const form = smooth(0, 0.26, dropPhase);
+            const fall = Math.pow(clamp((dropPhase - 0.24) / 0.76), 2.0);
+            droplet.scale.setScalar(lerp(0.45, 1.25, form));
+            droplet.position.set(0, 3.02 - fall * 0.85, 0);
+          }
+        } else if (t < 9.0) {
+          // SHOT 4: Warm Botanical Sunlight Angle (6.8 – 9.0s)
+          const p = (t - 6.8) / 2.2;
+          scene.background.setHex(0x211710);
+          scene.fog.color.setHex(0x211710);
+          keyLight.color.setHex(0xffc97a);
+          keyLight.intensity = 4.2;
+          rimLight.intensity = 20;
+          bottleGroup.rotation.y = lerp(-0.34, 0.24, p);
+          camera.fov = 34;
+          camera.position.set(lerp(-3.2, -1.6, p), lerp(2.65, 2.0, p), lerp(7.6, 7.1, p));
+          camera.lookAt(0, 1.35, 0);
+        } else if (t < 9.6) {
+          // SHOT 5: 3 Rhythm Flash Cuts (9.0 – 9.6s)
+          scene.background.setHex(0x140e0a);
+          scene.fog.color.setHex(0x140e0a);
+          if (t < 9.2) {
+            camera.fov = 26;
+            camera.position.set(1.9, 1.3, 3.0);
+            camera.lookAt(0, 1.25, 0);
+          } else if (t < 9.4) {
+            dropperGroup.position.y = 1.6;
+            camera.fov = 28;
+            camera.position.set(-1.5, 3.4, 3.6);
+            camera.lookAt(0, 3.0, 0);
+          } else {
+            camera.fov = 32;
+            camera.position.set(0.3, 1.0, 5.2);
+            camera.lookAt(0, 1.5, 0);
+          }
+        } else {
+          // SHOT 6: Final Hero & Brand Lockup (9.6 – 12.0s)
+          const p = (t - 9.6) / 2.4;
+          scene.background.setHex(0x181310);
+          scene.fog.color.setHex(0x181310);
+          keyLight.color.setHex(0xffe1b0);
+          keyLight.intensity = 3.5;
+          rimLight.intensity = 22;
+          bottleGroup.rotation.y = lerp(-0.14, 0.04, easeOut(p));
+          camera.fov = 36;
+          camera.position.set(0, lerp(1.6, 1.85, p), lerp(9.9, 9.2, easeOut(p)));
+          camera.lookAt(0, 1.55, 0);
+        }
+
+        camera.updateProjectionMatrix();
+        renderer.render(scene, camera);
+      }
+
+      // Bind deterministically to HyperFrames GSAP Timeline
+      const state = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        state,
+        { t: 0 },
+        {
+          t: 12,
+          duration: 12,
+          ease: "none",
+          onUpdate: () => renderAt(state.t)
+        },
+        0
+      );
+      window.__timelines["main"] = tl;
+      renderAt(0);
+    </script>
+  </body>
+</html>

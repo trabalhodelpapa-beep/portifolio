@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brasa &amp; Grão · Cafeteria &amp; Padaria Artesanal (Amostra)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #14100d;
+    --surface: #1d1713;
+    --surface2: #271f19;
+    --cream: #f7efe2;
+    --caramel: #e6b566;
+    --mute: #b9aa99;
+    --rule: rgba(247, 239, 226, .14);
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "Figtree", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-padding-top: 84px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font: 400 16px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--caramel); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+  /* Topo */
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(20, 16, 13, .88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .top .wrap {
+    height: 70px;
+    display: flex; align-items: center; gap: 24px;
+  }
+  .brand {
+    font-family: var(--serif);
+    font-size: 1.75rem;
+    letter-spacing: 0.01em;
+    margin-right: auto;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .brand span { color: var(--caramel); font-style: italic; }
+  .amostra {
+    font: 700 0.72rem/1 var(--sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(230,181,102,.5);
+    color: var(--caramel);
+  }
+  .nav { display: flex; gap: 22px; font-size: 0.94rem; color: var(--mute); }
+  .nav a:hover { color: var(--cream); }
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--caramel); color: #14100d;
+    font-weight: 700; padding: 11px 20px; border-radius: 999px;
+    transition: transform .15s, filter .15s;
+  }
+  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 1px solid var(--rule); color: var(--cream);
+    font-weight: 600; padding: 11px 20px; border-radius: 999px;
+  }
+  .btn-ghost:hover { border-color: var(--caramel); color: var(--caramel); }
+
+  /* Hero editorial */
+  .hero { padding: clamp(44px, 7vw, 88px) 0 64px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--caramel); margin-bottom: 18px;
+  }
+  .kicker::before { content: ""; width: 28px; height: 1px; background: var(--caramel); }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(3.1rem, 6vw, 5.1rem);
+    line-height: 0.96;
+    text-wrap: balance;
+    margin-bottom: 20px;
+  }
+  h1 em { color: var(--caramel); font-style: italic; }
+  .hero-lead {
+    font-size: 1.08rem;
+    color: var(--mute);
+    max-width: 46ch;
+    margin-bottom: 28px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+  .hero-meta {
+    display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px;
+    padding-top: 22px; border-top: 1px solid var(--rule);
+  }
+  .hero-meta strong { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--cream); }
+  .hero-meta span { font-size: 0.84rem; color: var(--mute); }
+
+  .hero-photo-card {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    aspect-ratio: 4 / 5;
+    box-shadow: 0 30px 70px rgba(0,0,0,.6);
+  }
+  .hero-photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-float {
+    position: absolute; left: 20px; right: 20px; bottom: 20px;
+    background: rgba(20, 16, 13, .72);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(230,181,102,.35);
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .hero-float small { display: block; color: var(--caramel); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .hero-float strong { font-size: 1.05rem; }
+  .hero-float .price { font-size: 1.3rem; font-weight: 800; color: var(--caramel); font-variant-numeric: tabular-nums; }
+
+  /* Cardápio interativo */
+  .section { padding: 64px 0; border-top: 1px solid var(--rule); }
+  .sec-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;
+    margin-bottom: 28px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    line-height: 1;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab {
+    padding: 8px 16px; border-radius: 999px;
+    border: 1px solid var(--rule); color: var(--mute);
+    font-size: 0.88rem; font-weight: 600;
+  }
+  .tab.active { background: var(--cream); color: #14100d; border-color: var(--cream); }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 16px;
+  }
+  .item {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    padding: 20px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    transition: border-color .15s;
+  }
+  .item:hover { border-color: rgba(230,181,102,.45); }
+  .item-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .item h3 { font-size: 1.08rem; font-weight: 700; }
+  .item .p { font-weight: 700; color: var(--caramel); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .item p { font-size: 0.9rem; color: var(--mute); }
+  .add-btn {
+    align-self: flex-start;
+    padding: 7px 14px; border-radius: 999px;
+    border: 1px solid rgba(230,181,102,.45);
+    color: var(--caramel); font-size: 0.84rem; font-weight: 700;
+  }
+  .add-btn.added { background: var(--caramel); color: #14100d; }
+
+  /* Resumo do pedido */
+  .order-bar {
+    margin-top: 28px;
+    background: var(--surface2);
+    border: 1px solid rgba(230,181,102,.4);
+    border-radius: 20px;
+    padding: 22px 26px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;
+  }
+  .order-bar small { display: block; color: var(--mute); font-size: 0.86rem; }
+  .order-bar strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; color: var(--caramel); }
+
+  footer {
+    padding: 36px 0 56px;
+    border-top: 1px solid var(--rule);
+    color: var(--mute);
+    font-size: 0.88rem;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+  }
+
+  @media (max-width: 820px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Brasa <span>&amp;</span> Grão</a>
+    <nav class="nav">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#pedido">Retirada</a>
+    </nav>
+    <span class="amostra">Amostra</span>
+    <a class="btn-primary" href="#cardapio">Pedir agora</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">Torra da semana · Padaria artesanal</div>
+        <h1>Manhã pede <em>café gelado</em> e pão quente.</h1>
+        <p class="hero-lead">Grãos especiais da Serra da Mantiqueira, extração precisa e croissants folhados na manteiga saindo do forno a cada hora.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#cardapio">Montar pedido sem fila →</a>
+          <a class="btn-ghost" href="#pedido">Horários e endereço</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>07h – 19h</strong><span>Terça a domingo</span></div>
+          <div><strong>10 min</strong><span>Retirada no balcão</span></div>
+          <div><strong>4,9 ★</strong><span>Avaliação local</span></div>
+        </div>
+      </div>
+
+      <div class="hero-photo-card">
+        <img src="img/Portfolio_Site_CafeCroissant_Hero_V1.jpg" alt="Iced caramel macchiato e croissant folhado">
+        <div class="hero-float">
+          <div>
+            <small>Mais pedido até 11h</small>
+            <strong>Combo Manhã (Iced + Croissant)</strong>
+          </div>
+          <span class="price">R$ 28</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cardapio">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Escolha e monte seu pedido</div>
+        <h2>Cardápio do dia</h2>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-cat="todos">Todos</button>
+        <button class="tab" data-cat="gelados">Gelados</button>
+        <button class="tab" data-cat="quentes">Espresso</button>
+        <button class="tab" data-cat="padaria">Padaria</button>
+      </div>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+      <article class="item" data-cat="gelados" data-name="Iced Caramel Macchiato" data-price="18">
+        <div>
+          <div class="item-top"><h3>Iced Caramel Macchiato</h3><span class="p">R$ 18</span></div>
+          <p>Espresso duplo, leite vaporizado gelado e caramelo salgado da casa.</p>
+        </div>
+        <button class="add-btn">+ Adicionar</button>
+      </article>
+      <article class="item" data-cat="gelados" data-name="Cold Brew Laranja" data-price="16">
+        <div>
+          <div class="item-top"><h3>Cold Brew Laranja</h3><span class="p">R$ 16</span></div>
+          <p>Extração a frio por 16 horas com casca de laranja bahia e gelo cristal.</p>
+        </div>
+        <button class="add-btn">+ Adicionar</button>
+      </article>
+      <article class="item" data-cat="quentes" data-name="Flat White Mantiqueira" data-price="14">
+        <div>
+          <div class="item-top"><h3>Flat White Mantiqueira</h3><span class="p">R$ 14</span></div>
+          <p>Ristretto duplo com microespuma cremosa e notas de chocolate amargo.</p>
+        </div>
+        <button class="add-btn">+ Adicionar</button>
+      </article>
+      <article class="item" data-cat="quentes" data-name="Coado V60 (Torra Clara)" data-price="15">
+        <div>
+          <div class="item-top"><h3>Coado V60 (Torra Clara)</h3><span class="p">R$ 15</span></div>
+          <p>Passado na hora em filtro japonês, corpo leve e doçura natural.</p>
+        </div>
+        <button class="add-btn">+ Adicionar</button>
+      </article>
+      <article class="item" data-cat="padaria" data-name="Croissant na Manteiga" data-price="14">
+        <div>
+          <div class="item-top"><h3>Croissant na Manteiga</h3><span class="p">R$ 14</span></div>
+          <p>Fermentação natural de 48h, casca dourada e miolo alveolado.</p>
+        </div>
+        <button class="add-btn">+ Adicionar</button>
+      </article>
+      <article class="item" data-cat="padaria" data-name="Combo Manhã" data-price="28">
+        <div>
+          <div class="item-top"><h3>Combo Manhã (Iced + Croissant)</h3><span class="p">R$ 28</span></div>
+          <p>Iced Caramel Macchiato + Croissant folhado saindo quente até as 11h.</p>
+        </div>
+        <button class="add-btn">+ Adicionar</button>
+      </article>
+    </div>
+
+    <div class="order-bar" id="pedido">
+      <div>
+        <small id="orderSummary">Nenhum item selecionado ainda. Toque em "+ Adicionar" acima.</small>
+        <strong id="orderTotal">Total: R$ 0,00</strong>
+      </div>
+      <a class="btn-primary" id="waLink" href="https://wa.me/5531999990000" target="_blank" rel="noopener">Enviar pedido no WhatsApp →</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Brasa &amp; Grão · Amostra de site interativo para portfólio</span>
+    <span>Av. das Palmeiras, 420 · Retirada sem fila</span>
+  </footer>
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const items = document.querySelectorAll('.item');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.cat;
+      items.forEach(el => {
+        el.style.display = (cat === 'todos' || el.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  const cart = new Map();
+  const summaryEl = document.getElementById('orderSummary');
+  const totalEl = document.getElementById('orderTotal');
+  const waLink = document.getElementById('waLink');
+
+  function updateOrder() {
+    let total = 0;
+    const parts = [];
+    cart.forEach((qty, name) => {
+      const card = document.querySelector(`.item[data-name="${name}"]`);
+      const price = Number(card.dataset.price);
+      total += price * qty;
+      parts.push(`${qty}x ${name}`);
+    });
+    if (parts.length === 0) {
+      summaryEl.textContent = 'Nenhum item selecionado ainda. Toque em "+ Adicionar" acima.';
+      totalEl.textContent = 'Total: R$ 0,00';
+      waLink.href = 'https://wa.me/5531999990000';
+      return;
+    }
+    summaryEl.textContent = 'Seu pedido: ' + parts.join(' + ');
+    totalEl.textContent = `Total: R$ ${total.toFixed(2).replace('.', ',')}`;
+    const msg = encodeURIComponent(`Olá! Gostaria de pedir para retirada: ${parts.join(', ')} (Total R$ ${total.toFixed(2).replace('.', ',')}).`);
+    waLink.href = `https://wa.me/5531999990000?text=${msg}`;
+  }
+
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const name = btn.closest('.item').dataset.name;
+      if (cart.has(name)) {
+        cart.delete(name);
+        btn.classList.remove('added');
+        btn.textContent = '+ Adicionar';
+      } else {
+        cart.set(name, 1);
+        btn.classList.add('added');
+        btn.textContent = '✓ Adicionado';
+      }
+      updateOrder();
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--stone, #eae5dc);
+      color: var(--ink, #141311);
+      font-family: "Archivo Black", "Inter", sans-serif;
+    }
+    .hook-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .hook-rule-v {
+      position: absolute;
+      left: 192px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(20, 19, 17, 0.14);
+    }
+    .hook-rule-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 540px;
+      height: 2px;
+      background: rgba(20, 19, 17, 0.14);
+    }
+    #hook-shutter-wrap {
+      position: absolute;
+      left: 192px;
+      top: 310px;
+      width: 1536px;
+      height: 460px;
+    }
+    .hook-word-giant {
+      position: absolute;
+      left: 0;
+      top: 95px;
+      width: 1536px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 256px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--ink, #141311);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    #hook-top-half {
+      clip-path: inset(0 0 50% 0);
+    }
+    #hook-bot-half {
+      clip-path: inset(50% 0 0 0);
+    }
+    #hook-blade {
+      position: absolute;
+      left: 0;
+      top: 223px;
+      width: 1536px;
+      height: 6px;
+      background: var(--accent, #dc2f00);
+      transform-origin: left center;
+    }
+    #hook-reveal-box {
+      position: absolute;
+      left: 6px;
+      top: 175px;
+      width: 1200px;
+      height: 112px;
+      overflow: hidden;
+    }
+    #hook-reveal-text {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 96px;
+      line-height: 112px;
+      letter-spacing: -0.03em;
+      color: var(--accent, #dc2f00);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    #hook-statement {
+      position: absolute;
+      left: 192px;
+      top: 230px;
+      width: 1280px;
+    }
+    .hook-stmt-row {
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .hook-stmt-word {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 136px;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--ink, #141311);
+      display: inline-block;
+    }
+    .hook-ch {
+      display: inline-block;
+    }
+    #hook-w3 {
+      color: var(--accent, #dc2f00);
+    }
+    #hook-sub-bar {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    #hook-sub-rule {
+      width: 84px;
+      height: 4px;
+      background: var(--ink, #141311);
+      transform-origin: left center;
+    }
+    #hook-sub-copy {
+      font-family: "Inter", sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #46433e;
+    }
+    #hook-reg-wrap {
+      position: absolute;
+      left: 1556px;
+      top: 516px;
+      width: 48px;
+      height: 48px;
+      z-index: 6;
+    }
+    #hook-reg-dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #ff3b00;
+    }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div class="hook-grain" data-layout-ignore></div>
+    <div class="hook-rule-v" data-layout-ignore></div>
+    <div class="hook-rule-h" data-layout-ignore></div>
+
+    <div
+      id="hook-shutter-wrap"
+      class="clip"
+      data-start="0"
+      data-duration="1.12"
+      data-track-index="0"
+      data-beat="true"
+    >
+      <div id="hook-reveal-box">
+        <div id="hook-reveal-text">IN MOTION</div>
+      </div>
+      <div id="hook-top-half" class="hook-word-giant">DESIGN</div>
+      <div id="hook-bot-half" class="hook-word-giant">DESIGN</div>
+      <div id="hook-blade"></div>
+    </div>
+
+    <div
+      id="hook-statement"
+      class="clip"
+      data-start="0.98"
+      data-duration="2.02"
+      data-track-index="1"
+      data-beat="true"
+      data-layout-allow-overflow
+    >
+      <div class="hook-stmt-row">
+        <span id="hook-w1" class="hook-stmt-word">EVERY</span>
+      </div>
+      <div class="hook-stmt-row">
+        <span id="hook-w2" class="hook-stmt-word"><span class="hook-ch">F</span><span class="hook-ch">R</span><span class="hook-ch">A</span><span class="hook-ch">M</span><span class="hook-ch">E</span></span>
+      </div>
+      <div class="hook-stmt-row">
+        <span id="hook-w3" class="hook-stmt-word">INTENTIONAL.</span>
+      </div>
+      <div id="hook-sub-bar">
+        <div id="hook-sub-rule"></div>
+        <div id="hook-sub-copy">15S MOTION REEL</div>
+      </div>
+    </div>
+
+    <div
+      id="hook-reg-wrap"
+      class="clip"
+      data-start="0"
+      data-duration="3"
+      data-track-index="2"
+      data-layout-allow-overflow
+    >
+      <div id="hook-reg-dot"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(
+        "#hook-blade",
+        { scaleX: 0.72 },
+        { scaleX: 1, duration: 0.16, ease: "expo.out" },
+        0,
+      );
+
+      tl.fromTo(
+        "#hook-top-half",
+        { y: 0 },
+        { y: -112, duration: 0.42, ease: "expo.out" },
+        0.14,
+      );
+      tl.fromTo(
+        "#hook-bot-half",
+        { y: 0 },
+        { y: 112, duration: 0.42, ease: "expo.out" },
+        0.14,
+      );
+      tl.fromTo(
+        "#hook-blade",
+        { opacity: 1, y: 0 },
+        { opacity: 0, y: -112, duration: 0.22, ease: "power2.in", immediateRender: false },
+        0.18,
+      );
+      tl.fromTo(
+        "#hook-reveal-text",
+        { scale: 0.86, opacity: 0, filter: "blur(6px)" },
+        { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.36, ease: "back.out(1.4)" },
+        0.2,
+      );
+
+      tl.fromTo(
+        "#hook-shutter-wrap",
+        { x: 0, opacity: 1, filter: "blur(0px)" },
+        { x: -160, opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power3.in" },
+        0.88,
+      );
+
+      // Wipe + per-glyph x compression (sub-pixel safe!) + baseline rise
+      tl.fromTo(
+        "#hook-w1",
+        { clipPath: "inset(0 100% 0 0)" },
+        { clipPath: "inset(0 0% 0 0)", duration: 0.34, ease: "expo.out" },
+        1.02,
+      );
+      const chars = document.querySelectorAll("#hook-w2 .hook-ch");
+      chars.forEach((ch, idx) => {
+        const offset = (idx - 2) * 34;
+        tl.fromTo(
+          ch,
+          { x: offset, opacity: 0, filter: "blur(6px)" },
+          { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.38, ease: "power4.out" },
+          1.12 + idx * 0.02,
+        );
+      });
+      tl.fromTo(
+        "#hook-w3",
+        { y: 140 },
+        { y: 0, duration: 0.42, ease: "expo.out" },
+        1.26,
+      );
+      tl.fromTo(
+        "#hook-sub-rule",
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.26, ease: "power3.out" },
+        1.22,
+      );
+      tl.fromTo(
+        "#hook-sub-copy",
+        { opacity: 0, x: -24 },
+        { opacity: 1, x: 0, duration: 0.26, ease: "power3.out" },
+        1.26,
+      );
+
+      tl.fromTo(
+        "#hook-reg-dot",
+        { scale: 0.4, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.6)" },
+        0.18,
+      );
+      tl.fromTo(
+        "#hook-reg-dot",
+        { scale: 1 },
+        { scale: 82, duration: 0.44, ease: "power3.in", immediateRender: false },
+        2.54,
+      );
+
+      window.__timelines["hook"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

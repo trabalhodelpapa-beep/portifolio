@@ -1,0 +1,159 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0d0a08;
+      color: var(--cream, #f7efe2);
+      font-family: "Inter", sans-serif;
+    }
+    #s3-media {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s3-img {
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      display: block;
+    }
+    #s3-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(13, 10, 8, 0.72) 0%, rgba(13, 10, 8, 0.12) 38%, rgba(13, 10, 8, 0.12) 68%, rgba(13, 10, 8, 0.85) 100%);
+    }
+    #s3-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 38% 54%, rgba(230, 181, 102, 0.2), transparent 50%);
+      mix-blend-mode: screen;
+    }
+    .bar-top,
+    .bar-bot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 84px;
+      background: #080605;
+      z-index: 4;
+    }
+    .bar-top { top: 0; }
+    .bar-bot { bottom: 0; }
+
+    #s3-top-label {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      top: 132px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 3;
+    }
+    #s3-brand {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 40px;
+      letter-spacing: 0.04em;
+      color: var(--cream, #f7efe2);
+    }
+    #s3-amostra {
+      border: 2px solid rgba(230, 181, 102, 0.65);
+      color: var(--gold, #e6b566);
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+    }
+    #s3-bottom {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      bottom: 132px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      z-index: 3;
+    }
+    #s3-caption {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 64px;
+      line-height: 1.05;
+      color: var(--cream, #f7efe2);
+    }
+    #s3-caption em {
+      font-style: italic;
+      color: var(--gold, #e6b566);
+    }
+    #s3-price {
+      background: rgba(13, 10, 8, 0.72);
+      border: 2px solid rgba(230, 181, 102, 0.55);
+      border-radius: 18px;
+      padding: 20px 34px;
+      text-align: right;
+    }
+    #s3-price small {
+      display: block;
+      font-size: 28px;
+      color: var(--gold, #e6b566);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    #s3-price strong {
+      font-size: 46px;
+      font-weight: 800;
+      color: var(--cream, #f7efe2);
+    }
+    #s3-fade {
+      position: absolute;
+      inset: 0;
+      background: #080605;
+      z-index: 5;
+      pointer-events: none;
+    }
+  </style>
+  <div id="root" data-composition-id="shot3" data-width="1920" data-height="1080">
+    <div id="s3-media" class="clip" data-start="0" data-duration="3.0" data-track-index="0">
+      <img id="s3-img" src="assets/BrasaGrao_Shot03_HeroTable.jpg" alt="Combo Manhã Brasa e Grão" />
+      <div id="s3-scrim"></div>
+      <div id="s3-glow"></div>
+    </div>
+    <div id="s3-top-label" class="clip" data-start="0" data-duration="3.0" data-track-index="1">
+      <div id="s3-brand" data-var-text="brand">Brasa &amp; Grão</div>
+      <div id="s3-amostra">AMOSTRA</div>
+    </div>
+    <div id="s3-bottom" class="clip" data-start="0" data-duration="3.0" data-track-index="2">
+      <div id="s3-caption">O ritual da <em>sua manhã</em></div>
+      <div id="s3-price">
+        <small>ATÉ AS 11H</small>
+        <strong data-var-text="offer">Combo Manhã · R$ 28</strong>
+      </div>
+    </div>
+    <div id="s3-bars" class="clip" data-start="0" data-duration="3.0" data-track-index="3">
+      <div class="bar-top"></div>
+      <div class="bar-bot"></div>
+    </div>
+    <div id="s3-fade-wrap" class="clip" data-start="0" data-duration="3.0" data-track-index="4">
+      <div id="s3-fade"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Majestic pull-back reveal of the hero pairing
+    tl.fromTo(
+      "#s3-img",
+      { scale: 1.12, y: 18 },
+      { scale: 1.01, y: -6, duration: 2.95, ease: "power1.out" },
+      0
+    );
+    tl.fromTo("#s3-fade", { opacity: 0.92 }, { opacity: 0, duration: 0.4, ease: "power2.out" }, 0);
+    tl.fromTo("#s3-caption", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.25);
+    tl.fromTo("#s3-price", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.4);
+    tl.fromTo("#s3-fade", { opacity: 0 }, { opacity: 0.95, duration: 0.35, ease: "power2.in", immediateRender: false }, 2.6);
+    window.__timelines["shot3"] = tl;
+  </script>
+</template>

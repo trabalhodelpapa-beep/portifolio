@@ -1,0 +1,128 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0d0a08;
+      color: var(--cream, #f7efe2);
+      font-family: "Inter", sans-serif;
+    }
+    #fin-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(230, 181, 102, 0.16), transparent 58%),
+        radial-gradient(circle at 20% 80%, rgba(138, 90, 54, 0.18), transparent 50%),
+        #0d0a08;
+    }
+    .bar-top,
+    .bar-bot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 84px;
+      background: #080605;
+      z-index: 4;
+    }
+    .bar-top { top: 0; }
+    .bar-bot { bottom: 0; }
+
+    #fin-center {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      top: 190px;
+      bottom: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 24px;
+      z-index: 3;
+    }
+    #fin-kicker {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      color: var(--gold, #e6b566);
+      text-transform: uppercase;
+    }
+    #fin-brand {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 600;
+      font-size: 126px;
+      line-height: 0.98;
+      color: var(--cream, #f7efe2);
+    }
+    #fin-rule {
+      width: 240px;
+      height: 2px;
+      background: var(--gold, #e6b566);
+    }
+    #fin-cta-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    #fin-pill {
+      background: var(--gold, #e6b566);
+      color: #0d0a08;
+      padding: 18px 40px;
+      border-radius: 999px;
+      font-size: 32px;
+      font-weight: 800;
+    }
+    #fin-phone {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--cream, #f7efe2);
+    }
+    #fin-note {
+      margin-top: 16px;
+      font-size: 28px;
+      color: rgba(247, 239, 226, 0.55);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    #fin-fade {
+      position: absolute;
+      inset: 0;
+      background: #080605;
+      z-index: 5;
+      pointer-events: none;
+    }
+  </style>
+  <div id="root" data-composition-id="finale" data-width="1920" data-height="1080">
+    <div id="fin-bg" class="clip" data-start="0" data-duration="2.6" data-track-index="0"></div>
+    <div id="fin-center" class="clip" data-start="0" data-duration="2.6" data-track-index="1">
+      <div id="fin-kicker" data-var-text="tagline">CAFETERIA &amp; PADARIA ARTESANAL</div>
+      <h2 id="fin-brand" data-var-text="brand">Brasa &amp; Grão</h2>
+      <div id="fin-rule"></div>
+      <div id="fin-cta-row">
+        <div id="fin-pill">PEÇA SEM FILA</div>
+        <div id="fin-phone" data-var-text="phone">(31) 99999-0000</div>
+      </div>
+      <div id="fin-note">AV. DAS PALMEIRAS, 420 · AMOSTRA</div>
+    </div>
+    <div id="fin-bars" class="clip" data-start="0" data-duration="2.6" data-track-index="2">
+      <div class="bar-top"></div>
+      <div class="bar-bot"></div>
+    </div>
+    <div id="fin-fade-wrap" class="clip" data-start="0" data-duration="2.6" data-track-index="3">
+      <div id="fin-fade"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fin-fade", { opacity: 0.95 }, { opacity: 0, duration: 0.45, ease: "power2.out" }, 0);
+    tl.fromTo("#fin-kicker", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.15);
+    tl.fromTo("#fin-brand", { y: 26, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "power3.out" }, 0.25);
+    tl.fromTo("#fin-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 0.45);
+    tl.fromTo("#fin-cta-row", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.6);
+    tl.fromTo("#fin-note", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.85);
+    window.__timelines["finale"] = tl;
+  </script>
+</template>

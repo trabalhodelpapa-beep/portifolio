@@ -1,0 +1,107 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  data-composition-variables='[
+    {"id":"brand","type":"string","label":"Marca","default":"Brasa & Grão"},
+    {"id":"tagline","type":"string","label":"Subtítulo","default":"CAFETERIA & PADARIA ARTESANAL"},
+    {"id":"offer","type":"string","label":"Oferta","default":"Combo Manhã · R$ 28"},
+    {"id":"phone","type":"string","label":"WhatsApp","default":"(31) 99999-0000"},
+    {"id":"gold","type":"color","label":"Dourado","default":"#e6b566"},
+    {"id":"cream","type":"color","label":"Creme","default":"#f7efe2"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --espresso: #0d0a08;
+        --gold: #e6b566;
+        --cream: #f7efe2;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--espresso);
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--espresso);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="12"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="shot1"
+        class="clip"
+        data-composition-id="shot1"
+        data-composition-src="compositions/shot1.html"
+        data-start="0"
+        data-duration="3.2"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="shot2"
+        class="clip"
+        data-composition-id="shot2"
+        data-composition-src="compositions/shot2.html"
+        data-start="3.2"
+        data-duration="3.2"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="shot3"
+        class="clip"
+        data-composition-id="shot3"
+        data-composition-src="compositions/shot3.html"
+        data-start="6.4"
+        data-duration="3.0"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="finale"
+        class="clip"
+        data-composition-id="finale"
+        data-composition-src="compositions/finale.html"
+        data-start="9.4"
+        data-duration="2.6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

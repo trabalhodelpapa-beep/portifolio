@@ -1,0 +1,97 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  data-composition-variables='[
+    {"id":"brand","type":"string","label":"Marca","default":"BRUTAL SMASH"},
+    {"id":"headline","type":"string","label":"Título principal","default":"SMASH DE VERDADE"},
+    {"id":"phone","type":"string","label":"WhatsApp","default":"(31) 99999-0000"},
+    {"id":"cobalt","type":"color","label":"Cor Cobalto","default":"#2f3cff"},
+    {"id":"lemon","type":"color","label":"Cor Limão","default":"#ffe14a"},
+    {"id":"pink","type":"color","label":"Cor Rosa","default":"#ff8fd6"},
+    {"id":"mint","type":"color","label":"Cor Menta","default":"#7ef0c0"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --cobalt: #2f3cff;
+        --lemon: #ffe14a;
+        --pink: #ff8fd6;
+        --mint: #7ef0c0;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0b0c10;
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0b0c10;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="9"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="hook"
+        class="clip"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-start="0"
+        data-duration="3"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="craft"
+        class="clip"
+        data-composition-id="craft"
+        data-composition-src="compositions/craft.html"
+        data-start="3"
+        data-duration="3"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="cta"
+        class="clip"
+        data-composition-id="cta"
+        data-composition-src="compositions/cta.html"
+        data-start="6"
+        data-duration="3"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

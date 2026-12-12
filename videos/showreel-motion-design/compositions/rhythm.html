@@ -1,0 +1,277 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #ff3b00;
+      font-family: "Archivo Black", sans-serif;
+    }
+    .rhythm-slab {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #rhy-b1 {
+      background: #ff3b00;
+      color: #141311;
+      z-index: 1;
+    }
+    .rhy-b1-rule {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      height: 10px;
+      background: #141311;
+    }
+    #rhy-b1-r1 { top: 280px; }
+    #rhy-b1-r2 { bottom: 280px; }
+    #rhy-b4-ticks {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      top: 260px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .rhy-tick {
+      width: 4px;
+      height: 28px;
+      background: rgba(244, 241, 234, 0.55);
+    }
+    #rhy-w1 {
+      font-size: 224px;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    #rhy-b2 {
+      background: #141311;
+      color: #eae5dc;
+      z-index: 2;
+    }
+    #rhy-slot-window {
+      height: 230px;
+      overflow: hidden;
+      position: relative;
+      padding: 0 36px;
+    }
+    #rhy-slot-reel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .rhy-slot-item {
+      height: 230px;
+      line-height: 230px;
+      font-size: 196px;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    #rhy-b2-bar {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      bottom: 340px;
+      height: 8px;
+      background: #ff3b00;
+      transform-origin: left center;
+    }
+    #rhy-b3 {
+      background: #eae5dc;
+      color: #141311;
+      z-index: 3;
+    }
+    #rhy-lattice {
+      position: absolute;
+      inset: -200px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+    #rhy-w3 {
+      position: relative;
+      font-size: 192px;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      z-index: 2;
+    }
+    #rhy-b4 {
+      background: #2d6bff;
+      color: #f4f1ea;
+      z-index: 4;
+    }
+    #rhy-w4 {
+      font-size: 242px;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    #rhy-shutters {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+    }
+    .rhy-shutter {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 540px;
+      background: #eae5dc;
+    }
+    #rhy-shut-top {
+      top: 0;
+    }
+    #rhy-shut-bot {
+      bottom: 0;
+    }
+    #rhy-shut-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 538px;
+      height: 4px;
+      background: #ff3b00;
+    }
+  </style>
+
+  <div id="root" data-composition-id="rhythm" data-width="1920" data-height="1080" data-motion-blur="on">
+    <div id="rhy-b1" class="rhythm-slab clip" data-start="0" data-duration="0.52" data-track-index="0" data-beat="true">
+      <div id="rhy-b1-r1" class="rhy-b1-rule" data-layout-ignore></div>
+      <div id="rhy-w1">KINETIC</div>
+      <div id="rhy-b1-r2" class="rhy-b1-rule" data-layout-ignore></div>
+    </div>
+
+    <div id="rhy-b2" class="rhythm-slab clip" data-start="0.5" data-duration="0.52" data-track-index="1" data-beat="true">
+      <div id="rhy-slot-window" data-layout-allow-overflow>
+        <div id="rhy-slot-reel">
+          <div class="rhy-slot-item" data-layout-ignore aria-hidden="true">TYPE</div>
+          <div class="rhy-slot-item" data-layout-ignore aria-hidden="true">RIGS</div>
+          <div class="rhy-slot-item">SYSTEMS</div>
+        </div>
+      </div>
+      <div id="rhy-b2-bar"></div>
+    </div>
+
+    <div id="rhy-b3" class="rhythm-slab clip" data-start="1.0" data-duration="0.52" data-track-index="2" data-beat="true">
+      <svg id="rhy-lattice" viewBox="0 0 1920 1080" data-layout-ignore>
+        <g stroke="#141311" stroke-width="2" fill="none">
+          <line x1="0" y1="180" x2="1920" y2="900" />
+          <line x1="0" y1="540" x2="1920" y2="1260" />
+          <line x1="0" y1="-180" x2="1920" y2="540" />
+          <line x1="1920" y1="180" x2="0" y2="900" />
+          <line x1="1920" y1="540" x2="0" y2="1260" />
+          <line x1="1920" y1="-180" x2="0" y2="540" />
+          <rect x="460" y="190" width="1000" height="700" />
+        </g>
+      </svg>
+      <div id="rhy-w3">3D WEBGL</div>
+    </div>
+
+    <div id="rhy-b4" class="rhythm-slab clip" data-start="1.5" data-duration="0.5" data-track-index="3" data-beat="true">
+      <div id="rhy-b4-ticks" data-layout-ignore>
+        <div class="rhy-tick"></div>
+        <div class="rhy-tick"></div>
+        <div class="rhy-tick"></div>
+        <div class="rhy-tick"></div>
+        <div class="rhy-tick"></div>
+      </div>
+      <div id="rhy-w4">60 FPS</div>
+      <div id="rhy-shutters" data-layout-allow-overflow data-layout-ignore>
+        <div id="rhy-shut-top" class="rhy-shutter"></div>
+        <div id="rhy-shut-bot" class="rhy-shutter"></div>
+        <div id="rhy-shut-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(
+        "#rhy-w1",
+        { x: 420, filter: "blur(16px)" },
+        { x: 0, filter: "blur(0px)", duration: 0.24, ease: "expo.out" },
+        0,
+      );
+      tl.fromTo(
+        "#rhy-b1-r1",
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.24, ease: "expo.out" },
+        0.04,
+      );
+      tl.fromTo(
+        "#rhy-b1-r2",
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.24, ease: "expo.out" },
+        0.04,
+      );
+
+      tl.fromTo(
+        "#rhy-slot-reel",
+        { y: 0 },
+        { y: -460, duration: 0.34, ease: "power4.out" },
+        0.5,
+      );
+      tl.fromTo(
+        "#rhy-b2-bar",
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.28, ease: "expo.out" },
+        0.54,
+      );
+
+      tl.fromTo(
+        "#rhy-b3",
+        { clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)" },
+        { clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)", duration: 0.22, ease: "expo.out" },
+        1.0,
+      );
+      tl.fromTo(
+        "#rhy-lattice",
+        { rotation: -8, scale: 1.05 },
+        { rotation: 4, scale: 1, duration: 0.5, ease: "none" },
+        1.0,
+      );
+      tl.fromTo(
+        "#rhy-w3",
+        { x: -110, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.24, ease: "power4.out" },
+        1.04,
+      );
+
+      tl.fromTo(
+        "#rhy-w4",
+        { scale: 1.38 },
+        { scale: 1, duration: 0.24, ease: "expo.out" },
+        1.5,
+      );
+      tl.fromTo(
+        "#rhy-shut-top",
+        { y: -540 },
+        { y: 0, duration: 0.2, ease: "power3.in" },
+        1.76,
+      );
+      tl.fromTo(
+        "#rhy-shut-bot",
+        { y: 540 },
+        { y: 0, duration: 0.2, ease: "power3.in" },
+        1.76,
+      );
+      tl.fromTo(
+        "#rhy-shut-line",
+        { scaleX: 0, opacity: 0 },
+        { scaleX: 1, opacity: 1, duration: 0.07, ease: "expo.out" },
+        1.93,
+      );
+
+      window.__timelines["rhythm"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

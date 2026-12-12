@@ -1,0 +1,346 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #181a1d;
+      color: #f4f1ea;
+      font-family: "Inter", sans-serif;
+    }
+    #craft-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(244, 241, 234, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 241, 234, 0.055) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    #craft-header {
+      position: absolute;
+      left: 192px;
+      top: 96px;
+      width: 1536px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    #craft-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 58px;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: #f4f1ea;
+    }
+    #craft-title span {
+      color: #ff3b00;
+    }
+    #craft-sub {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      color: #a6aab3;
+      letter-spacing: 0.04em;
+    }
+    #craft-stage {
+      position: absolute;
+      left: 192px;
+      top: 210px;
+      width: 1536px;
+      height: 750px;
+    }
+    #craft-svg {
+      width: 1536px;
+      height: 750px;
+      overflow: visible;
+    }
+    #craft-coord-readout {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      fill: #f4f1ea;
+    }
+    #craft-coord-sub {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      fill: #6998ff;
+    }
+    #craft-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 52px;
+      height: 52px;
+      z-index: 8;
+      pointer-events: none;
+    }
+    #craft-trans {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+    #craft-flood-in {
+      position: absolute;
+      inset: 0;
+      background: #ff3b00;
+      transform-origin: right center;
+    }
+    #craft-iris-out {
+      position: absolute;
+      inset: 0;
+      background: #dcd8d0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="craft" data-width="1920" data-height="1080">
+    <div id="craft-grid" data-layout-ignore></div>
+
+    <div id="craft-header" class="clip" data-start="0.1" data-duration="3.4" data-track-index="0" data-beat="true">
+      <div id="craft-title">CURVE <span>DRIVES</span> FEEL</div>
+      <div id="craft-sub">CUBIC-BEZIER RIG · 1:1 SPLINE</div>
+    </div>
+
+    <div
+      id="craft-stage"
+      class="clip"
+      data-start="0"
+      data-duration="3.5"
+      data-track-index="1"
+      data-layout-allow-overflow
+    >
+      <svg id="craft-svg" viewBox="0 0 1536 750">
+        <rect x="0" y="20" width="640" height="520" fill="#121417" stroke="#2d3139" stroke-width="2" />
+        <line x1="0" y1="280" x2="640" y2="280" stroke="rgba(244,241,234,0.12)" stroke-width="1.5" stroke-dasharray="8 8" />
+        <line x1="320" y1="20" x2="320" y2="540" stroke="rgba(244,241,234,0.12)" stroke-width="1.5" stroke-dasharray="8 8" />
+        <line x1="0" y1="540" x2="640" y2="20" stroke="rgba(244,241,234,0.12)" stroke-width="1.5" />
+
+        <line id="bez-tan-1" x1="0" y1="540" x2="307" y2="478" stroke="#FF3B00" stroke-width="3" />
+        <line id="bez-tan-2" x1="640" y1="20" x2="486" y2="82" stroke="#2D6BFF" stroke-width="3" />
+
+        <path
+          id="bez-curve"
+          d="M 0 540 C 307 478, 486 82, 640 20"
+          fill="none"
+          stroke="#F4F1EA"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+
+        <rect x="-10" y="530" width="20" height="20" fill="#F4F1EA" />
+        <rect x="630" y="10" width="20" height="20" fill="#F4F1EA" />
+        <circle id="bez-p1" cx="307" cy="478" r="14" fill="#FF3B00" stroke="#F4F1EA" stroke-width="3" />
+        <circle id="bez-p2" cx="486" cy="82" r="14" fill="#2D6BFF" stroke="#F4F1EA" stroke-width="3" />
+
+        <!-- Readout positioned cleanly in bottom-right of graph box so handles never cross it -->
+        <text id="craft-coord-readout" x="344" y="458">P1 (0.48, 0.12)</text>
+        <text id="craft-coord-sub" x="344" y="502">P2 (0.76, 0.88)</text>
+
+        <g id="vel-bars"></g>
+
+        <g id="spline-group" transform="translate(760, 0)">
+          <rect x="0" y="20" width="776" height="710" fill="#121417" stroke="#2d3139" stroke-width="2" />
+          <path
+            id="spline-guide"
+            d="M 140 560 C 260 560, 220 180, 388 180 C 556 180, 516 560, 636 560"
+            fill="none"
+            stroke="rgba(244,241,234,0.16)"
+            stroke-width="2"
+            stroke-dasharray="6 8"
+          />
+          <path
+            id="spline-ribbon"
+            d="M 140 560 C 260 560, 220 180, 388 180 C 556 180, 516 560, 636 560"
+            fill="none"
+            stroke="#F4F1EA"
+            stroke-width="26"
+            stroke-linecap="round"
+          />
+          <circle id="spline-portal" cx="388" cy="365" r="78" fill="none" stroke="#FF3B00" stroke-width="10" />
+          <circle id="spline-dot" cx="388" cy="365" r="16" fill="#FF3B00" />
+        </g>
+      </svg>
+    </div>
+
+    <svg id="craft-cursor" class="clip" data-start="0.6" data-duration="2.9" data-track-index="2" viewBox="0 0 40 40">
+      <path d="M4 3 L4 32 L12 24 L19 37 L24 34 L17 21 L29 21 Z" fill="#F4F1EA" stroke="#141311" stroke-width="2.5" stroke-linejoin="round" />
+    </svg>
+
+    <div id="craft-trans" class="clip" data-start="0" data-duration="3.5" data-track-index="3" data-layout-allow-overflow data-layout-ignore>
+      <div id="craft-flood-in"></div>
+      <div id="craft-iris-out"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const barsGroup = document.getElementById("vel-bars");
+      const bars = [];
+      for (let i = 0; i < 24; i++) {
+        const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("x", String(i * 27));
+        rect.setAttribute("y", "600");
+        rect.setAttribute("width", "18");
+        rect.setAttribute("height", "20");
+        rect.setAttribute("fill", i < 8 ? "#FF3B00" : "#F4F1EA");
+        barsGroup.appendChild(rect);
+        bars.push(rect);
+      }
+
+      const p1El = document.getElementById("bez-p1");
+      const p2El = document.getElementById("bez-p2");
+      const tan1El = document.getElementById("bez-tan-1");
+      const tan2El = document.getElementById("bez-tan-2");
+      const curveEl = document.getElementById("bez-curve");
+      const readoutEl = document.getElementById("craft-coord-readout");
+      const subEl = document.getElementById("craft-coord-sub");
+      const ribbonEl = document.getElementById("spline-ribbon");
+      const portalEl = document.getElementById("spline-portal");
+
+      function cubicY(t, y1, y2) {
+        const u = 1 - t;
+        return 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t;
+      }
+
+      function applyRig(k) {
+        const x1 = 0.48 + (0.16 - 0.48) * k;
+        const y1 = 0.12 + (1.0 - 0.12) * k;
+        const x2 = 0.76 + (0.28 - 0.76) * k;
+        const y2 = 0.88 + (1.0 - 0.88) * k;
+
+        const px1 = x1 * 640;
+        const py1 = 540 - y1 * 520;
+        const px2 = x2 * 640;
+        const py2 = 540 - y2 * 520;
+
+        p1El.setAttribute("cx", px1.toFixed(1));
+        p1El.setAttribute("cy", py1.toFixed(1));
+        p2El.setAttribute("cx", px2.toFixed(1));
+        p2El.setAttribute("cy", py2.toFixed(1));
+
+        tan1El.setAttribute("x2", px1.toFixed(1));
+        tan1El.setAttribute("y2", py1.toFixed(1));
+        tan2El.setAttribute("x2", px2.toFixed(1));
+        tan2El.setAttribute("y2", py2.toFixed(1));
+
+        curveEl.setAttribute(
+          "d",
+          "M 0 540 C " +
+            px1.toFixed(1) +
+            " " +
+            py1.toFixed(1) +
+            ", " +
+            px2.toFixed(1) +
+            " " +
+            py2.toFixed(1) +
+            ", 640 20",
+        );
+
+        readoutEl.textContent = "P1 (" + x1.toFixed(2) + ", " + y1.toFixed(2) + ")";
+        subEl.textContent = "P2 (" + x2.toFixed(2) + ", " + y2.toFixed(2) + ")";
+
+        for (let i = 0; i < 24; i++) {
+          const t0 = i / 24;
+          const t1 = (i + 1) / 24;
+          const dy = Math.max(0.05, (cubicY(t1, y1, y2) - cubicY(t0, y1, y2)) * 24);
+          const h = Math.min(130, 14 + dy * 38);
+          bars[i].setAttribute("height", h.toFixed(1));
+          bars[i].setAttribute("y", (730 - h).toFixed(1));
+        }
+
+        const arch = 180 + k * 90;
+        const swing = 120 + k * 140;
+        ribbonEl.setAttribute(
+          "d",
+          "M 110 580 C " +
+            (110 + swing).toFixed(1) +
+            " 580, " +
+            (388 - swing * 0.65).toFixed(1) +
+            " " +
+            (arch - 40).toFixed(1) +
+            ", 388 " +
+            arch.toFixed(1) +
+            " C " +
+            (388 + swing * 0.65).toFixed(1) +
+            " " +
+            (arch - 40).toFixed(1) +
+            ", " +
+            (666 - swing).toFixed(1) +
+            " 580, 666 580",
+        );
+        portalEl.setAttribute("r", (72 + k * 24).toFixed(1));
+      }
+
+      const driver = { _k: 0 };
+      Object.defineProperty(driver, "k", {
+        get: function () {
+          return this._k;
+        },
+        set: function (v) {
+          this._k = v;
+          applyRig(v);
+        },
+      });
+
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(
+        "#craft-flood-in",
+        { scaleX: 1 },
+        { scaleX: 0, duration: 0.36, ease: "expo.out" },
+        0,
+      );
+
+      tl.fromTo(
+        "#craft-title",
+        { clipPath: "inset(0 100% 0 0)" },
+        { clipPath: "inset(0 0% 0 0)", duration: 0.34, ease: "expo.out" },
+        0.16,
+      );
+      tl.fromTo(
+        "#craft-sub",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" },
+        0.24,
+      );
+
+      tl.fromTo(
+        "#craft-cursor",
+        { x: -80, y: 1120, opacity: 0 },
+        { x: 499, y: 688, opacity: 1, duration: 0.42, ease: "power3.out" },
+        0.65,
+      );
+
+      tl.fromTo(
+        "#craft-cursor",
+        { x: 499, y: 688 },
+        { x: 294, y: 230, duration: 0.95, ease: "power2.inOut", immediateRender: false },
+        1.15,
+      );
+      tl.to(driver, { k: 1, duration: 0.95, ease: "power2.inOut" }, 1.15);
+
+      tl.fromTo(
+        "#craft-cursor",
+        { x: 294, y: 230 },
+        { x: 1340, y: 575, duration: 0.48, ease: "power3.inOut", immediateRender: false },
+        2.35,
+      );
+      tl.fromTo(
+        "#craft-cursor",
+        { scale: 1 },
+        { scale: 0.82, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1, immediateRender: false },
+        2.88,
+      );
+
+      // Concentric iris opening cleanly from the exact portal dot center (1340, 575)
+      tl.fromTo(
+        "#craft-iris-out",
+        { clipPath: "circle(0px at 1340px 575px)" },
+        { clipPath: "circle(1680px at 1340px 575px)", duration: 0.42, ease: "power3.in" },
+        3.08,
+      );
+
+      applyRig(0);
+      window.__timelines["craft"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>
