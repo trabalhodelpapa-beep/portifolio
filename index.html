@@ -1,428 +1,452 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rhuan · Portfólio Criativo (WebGL, 3D & Motion)</title>
-  <style>
-    :root {
-      --bg: #080b12;
-      --surface: #111622;
-      --surface-hover: #171e2e;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #dc2f00;
-      --accent-soft: rgba(220, 47, 0, 0.16);
-      --radius: 16px;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio do Rhuan · Criador com IA</title>
+<meta name="claude:search" content="Portfólio do Rhuan: SaaS, produto digital, jogos, canal no YouTube, motion graphics, artes para negócios locais e demonstração de site de barbearia com agendamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direto, de quem constrói e mostra; nada prometido além do que existe
+   IDEA: um mural de adesivos de estúdio: cada projeto é um adesivo com sombra dura
+   COLOUR/TYPE: cobalto, rosa, limão e menta com borda preta; Unbounded + Figtree
+   LAYOUT: topo com colagem, faixa de ferramentas, números, projetos filtráveis, destaques, galeria, linha do tempo, contato */
+:root{color-scheme:light dark;
+--cobalt:#2f3cff;--pink:#ff8fd6;--lemon:#ffe14a;--mint:#7ef0c0;--sky:#7fcfff;
+--paper:light-dark(#fffdf7,#14151b);--ink:light-dark(#0d0d12,#f5f5f7);--mute:light-dark(#4a4a55,#b9b9c4);
+--card:light-dark(#fff,#20212a);--edge:light-dark(#000,#f5f5f7);--shadow:#000}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Figtree,sans-serif;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,64px);line-height:1.04;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+h3{font-size:18px;line-height:1.2;font-weight:600}
+p{margin:0 0 12px;max-width:64ch}
+a{color:inherit}
+.band{padding:clamp(44px,6vw,92px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+:focus-visible{outline:3px solid var(--lemon);outline-offset:3px}
+.sub{color:var(--mute)}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+/* menu */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:var(--paper);border-bottom:2px solid var(--edge)}
+nav b{font:800 17px Unbounded,sans-serif}
+nav .links{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav .links a{text-decoration:none;font-weight:600;font-size:15px;padding:6px 12px;border-radius:999px;border:2px solid transparent}
+nav .links a:hover{border-color:var(--edge)}
+.tgl{min-height:38px;width:38px;border-radius:50%;border:2px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}
+@media(max-width:760px){nav .links a.h{display:none}}
 
-    body {
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background:
-        radial-gradient(900px 500px at 15% -10%, rgba(220, 47, 0, 0.16), transparent 60%),
-        radial-gradient(800px 500px at 85% 0%, rgba(59, 130, 246, 0.12), transparent 60%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;border:2px solid #000;background:var(--lemon);color:#000;font:700 16px Figtree,sans-serif;text-decoration:none;box-shadow:5px 5px 0 #000;transition:transform .15s,box-shadow .15s;cursor:pointer}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #000}
+.btn:active{transform:translate(5px,5px);box-shadow:0 0 0 #000}
+.btn.w{background:#fff}.btn.p{background:var(--pink)}
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 48px 24px 80px;
-    }
+/* topo */
+.hero{background:var(--cobalt);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:100% 34px;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.sticker{display:inline-block;background:var(--pink);color:#000;border:2px solid #000;border-radius:999px;padding:5px 14px;font:700 14px Figtree,sans-serif;box-shadow:3px 3px 0 #000;transform:rotate(-3deg);margin-bottom:18px}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:#e4e6ff;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:center}
+.collage{position:relative;height:clamp(300px,36vw,440px)}
+.collage figure{position:absolute;margin:0;border:2px solid #000;border-radius:16px;overflow:hidden;box-shadow:8px 8px 0 #000;background:#fff}
+.collage img{display:block;width:100%;height:100%;object-fit:cover}
+.collage .c1{width:52%;aspect-ratio:4/5;left:2%;top:6%;transform:rotate(-5deg)}
+.collage .c2{width:48%;aspect-ratio:4/5;right:2%;top:0;transform:rotate(4deg)}
+.collage .c3{width:56%;aspect-ratio:300/250;left:22%;bottom:0;transform:rotate(-1.5deg)}
+.collage .tag{position:absolute;z-index:2;right:4%;bottom:12%;background:var(--lemon);color:#000;border:2px solid #000;border-radius:12px;box-shadow:4px 4px 0 #000;padding:8px 14px;font:800 15px Unbounded,sans-serif;transform:rotate(6deg)}
 
-    header {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      padding-bottom: 40px;
-      border-bottom: 1px solid var(--border);
-    }
+/* faixa */
+.strip{background:var(--lemon);border-block:2px solid #000;overflow:hidden;color:#000}
+.track{display:flex;gap:40px;width:max-content;padding:14px 0;animation:run 46s linear infinite;font:600 16px Figtree,sans-serif;white-space:nowrap}
+.track span::before{content:"✦";margin-right:14px}
+@keyframes run{to{transform:translateX(-50%)}}
+.strip:hover .track{animation-play-state:paused}
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      width: fit-content;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: #ff7b59;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
+/* números */
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.num{border:2px solid var(--edge);border-radius:16px;padding:18px;background:var(--card);box-shadow:6px 6px 0 var(--shadow)}
+.num:nth-child(1){background:var(--pink);color:#000}.num:nth-child(3){background:var(--mint);color:#000}.num:nth-child(5){background:var(--sky);color:#000}
+.num b{display:block;font:800 clamp(28px,3.4vw,42px)/1.1 Unbounded,sans-serif}
+.num span{font-size:15px}
+@media(max-width:960px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-    h1 {
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-    }
+/* filtros e cartões */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:2px solid var(--edge);background:var(--card);color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer;transition:transform .12s}
+.chip[aria-pressed=true]{background:var(--lemon);color:#000;box-shadow:3px 3px 0 var(--shadow)}
+.chip:active{transform:scale(.95)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{border:2px solid var(--edge);border-radius:16px;background:var(--card);box-shadow:6px 6px 0 var(--shadow);padding:20px;display:grid;gap:10px;align-content:start;transition:transform .2s cubic-bezier(.215,.61,.355,1),box-shadow .2s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--shadow)}
+.card.t0{background:var(--pink);color:#000}.card.t1{background:var(--lemon);color:#000}.card.t2{background:var(--mint);color:#000}.card.t3{background:var(--sky);color:#000}
+.card .k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;display:flex;justify-content:space-between;gap:8px}
+.card p{margin:0;font-size:15.5px}
+.card:not([class*=" t"]) p{color:var(--mute)}
+.card[class*=" t"] p{color:#1b1b22}
+.pl{display:flex;flex-wrap:wrap;gap:6px}
+.pl i{font-style:normal;font-size:12.5px;font-weight:600;border:2px solid currentColor;border-radius:999px;padding:0 9px}
+.card a.go{font-weight:700;font-size:15px}
+.hide{display:none!important}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
 
-    .subtitle {
-      max-width: 680px;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
+/* destaques */
+.feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,44px);align-items:center;border:2px solid var(--edge);border-radius:16px;box-shadow:8px 8px 0 var(--shadow);padding:clamp(18px,3vw,32px);background:var(--card);margin-bottom:28px}
+.feat.alt{background:var(--cobalt);color:#fff}
+.feat.alt .sub{color:#dfe2ff}
+.feat img{width:100%;border:2px solid #000;border-radius:12px;box-shadow:5px 5px 0 #000;display:block}
+.cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+.cs div{border:2px dashed currentColor;border-radius:12px;padding:10px 12px;font-size:14px}
+.cs b{display:block;font:700 12px Figtree,sans-serif;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+@media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}.cs{grid-template-columns:minmax(0,1fr)}}
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 6px;
-    }
+/* galeria */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.gal figure{margin:0;border:2px solid var(--edge);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:5px 5px 0 var(--shadow);cursor:zoom-in;transition:transform .2s}
+.gal figure:hover{transform:rotate(-1.2deg) translateY(-3px)}
+.gal button{all:unset;display:block;width:100%;cursor:zoom-in}
+.gal img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.gal figcaption{padding:9px 12px;font-size:14px;font-weight:600;border-top:2px solid var(--edge)}
+@media(max-width:960px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.vids video{width:100%;border:2px solid var(--edge);border-radius:16px;box-shadow:5px 5px 0 var(--shadow);background:#000;display:block}
+@media(max-width:860px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.vids{grid-template-columns:minmax(0,1fr)}}
+.note{border:2px solid var(--edge);border-radius:12px;padding:12px 16px;margin-top:22px;background:var(--lemon);color:#000;font-size:15px;max-width:none}
+#lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:20px}
+#lb{flex-direction:column;gap:12px}
+#lb img{max-width:100%;max-height:72vh;min-height:0;border:2px solid #fff;border-radius:12px}
+#lb p{color:#fff;text-align:center;white-space:pre-line;font-size:15px;margin:0}
+#lb p:empty{display:none}
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 14px;
-      text-decoration: none;
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-    }
+/* linha do tempo */
+.tl{position:relative;display:grid;gap:14px;margin-top:22px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:3px;background:var(--edge);opacity:.25}
+.tl .it{position:relative;border:2px solid var(--edge);border-radius:16px;padding:14px 18px;background:var(--card);opacity:.35;transform:translateX(-8px);transition:opacity .3s,transform .3s,box-shadow .3s}
+.tl .it::before{content:"";position:absolute;left:-31px;top:20px;width:16px;height:16px;border-radius:50%;border:3px solid var(--edge);background:var(--paper)}
+.tl .it.on{opacity:1;transform:none;box-shadow:5px 5px 0 var(--shadow)}
+.tl .it.on::before{background:var(--lemon)}
+.tl time{font:700 13px Figtree,sans-serif;color:var(--cobalt)}
+:root[data-theme=dark] .tl time{color:var(--sky)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tl time{color:var(--sky)}}
+.tl b{display:block;font:600 17px Unbounded,sans-serif;margin:2px 0 4px}
+.tl p{margin:0;font-size:15.5px;color:var(--mute)}
 
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-primary:hover { transform: translateY(-2px); background: #e83808; }
-
-    .btn-ghost {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-ghost:hover { transform: translateY(-2px); background: var(--surface-hover); }
-
-    section { margin-top: 52px; }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      margin-bottom: 22px;
-    }
-
-    h2 {
-      font-size: 1.5rem;
-      letter-spacing: -0.02em;
-    }
-
-    .section-note { color: var(--muted); font-size: 0.92rem; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.18);
-      background: var(--surface-hover);
-    }
-
-    .thumb {
-      height: 160px;
-      background: #0d1320;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .thumb-shader {
-      background: radial-gradient(circle at center, #ff6b2b 0%, #7c1d05 26%, #05070d 62%);
-    }
-
-    .thumb-koi {
-      background: radial-gradient(circle at 35% 40%, #14b8a6 0%, #0f3a4a 45%, #071521 100%);
-    }
-
-    .thumb-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(8, 11, 18, 0.78);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 600;
-      color: #f9fafb;
-    }
-
-    .card-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-
-    .card-title { font-size: 1.12rem; font-weight: 700; }
-    .card-desc { color: var(--muted); font-size: 0.92rem; flex: 1; }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tag {
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05);
-      color: #d1d5db;
-    }
-
-    .card-link {
-      margin-top: 6px;
-      color: #ff7b59;
-      font-weight: 600;
-      font-size: 14px;
-      text-decoration: none;
-    }
-
-    .card-link:hover { text-decoration: underline; }
-
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-    }
-
-    .video-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    video {
-      width: 100%;
-      border-radius: 10px;
-      background: #000;
-      max-height: 260px;
-    }
-
-    .updates {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .update-item {
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .update-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .update-date { color: #ff7b59; font-weight: 600; font-size: 0.9rem; }
-    .update-text { color: #e5e7eb; font-size: 0.95rem; }
-    .update-text span { color: var(--muted); }
-
-    footer {
-      margin-top: 64px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.9rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    footer a { color: #ff7b59; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-
-    @media (max-width: 600px) {
-      .update-item { grid-template-columns: 1fr; gap: 4px; }
-    }
-  </style>
+/* contato */
+.contact{background:var(--pink);color:#000;border-block:2px solid #000}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ticket{background:#fff;border:2px solid #000;border-radius:16px;box-shadow:10px 10px 0 #000;padding:clamp(20px,3vw,30px);display:grid;gap:12px}
+.ticket a.btn{width:100%}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(5vw,16px);font-size:15px;color:var(--mute)}
+/* canal e motion */
+.films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px;max-width:900px}
+.films figure{margin:0;border:2px solid var(--edge);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:5px 5px 0 var(--shadow)}
+.films video{display:block;width:100%;aspect-ratio:9/16;background:#000}
+.films .wide{grid-column:1/-1}
+.films .wide video{aspect-ratio:16/9}
+.films figcaption{padding:8px 12px;font-size:14px;font-weight:600;border-top:2px solid var(--edge)}
+@media(max-width:700px){.films{grid-template-columns:minmax(0,1fr);max-width:420px}}
+.eps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}
+.ep{border:2px solid var(--edge);border-radius:16px;background:var(--card);box-shadow:5px 5px 0 var(--shadow);padding:16px;display:grid;gap:4px}
+.ep b{font:800 28px Unbounded,sans-serif;color:var(--cobalt)}
+:root[data-theme=dark] .ep b{color:var(--sky)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ep b{color:var(--sky)}}
+.ep span{font-weight:600;font-size:15.5px}.ep small{color:var(--mute);font-size:13.5px}
+@media(max-width:860px){.eps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grp{margin-top:34px}
+.grp h3{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:20px}
+.grp h3 i{font:700 12px Figtree,sans-serif;background:var(--lemon);color:#000;border:2px solid #000;border-radius:999px;padding:1px 10px;font-style:normal}
+.mv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.mv.v{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mv figure{margin:0;border:2px solid var(--edge);border-radius:16px;overflow:hidden;background:#000;box-shadow:5px 5px 0 var(--shadow)}
+.mv video{width:100%;display:block;background:#000}
+.mv figcaption{padding:8px 12px;font-size:14px;font-weight:600;background:var(--card);border-top:2px solid var(--edge)}
+.mv.w{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:860px){.mv,.mv.v{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.mv.w{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto;padding-inline:16px}.btn,.card,.gal figure,.chip,.tl .it{transition:none}.tl .it{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="eyebrow">Rhuan · Portfólio &amp; Devlog</span>
-      <h1>Experiências Interativas, 3D &amp; Motion Design</h1>
-      <p class="subtitle">
-        Demos ao vivo em WebGL2/GLSL e Three.js, páginas editoriais e vídeos de motion graphics.
-        Tudo organizado com atualizações contínuas no GitHub.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projetos">Ver Demos ao Vivo</a>
-        <a class="btn btn-ghost" href="#videos">Assistir Motion &amp; Vídeos</a>
-        <a class="btn btn-ghost" href="posts/Portfolio_Posts_GaleriaVisual_V1.html">Galeria Social</a>
-        <a class="btn btn-ghost" href="https://github.com/trabalhodelpapa-beep">Perfil no GitHub</a>
-      </div>
-    </header>
 
-    <section id="projetos">
-      <div class="section-head">
-        <h2>Projetos Interativos &amp; Web</h2>
-        <span class="section-note">Clique para abrir a experiência ao vivo</span>
-      </div>
-
-      <div class="grid">
-        <article class="card">
-          <div class="thumb thumb-shader">
-            <span class="thumb-badge">WebGL2 + GLSL</span>
-          </div>
-          <div class="card-body">
-            <div class="card-title">Horizonte de Eventos</div>
-            <p class="card-desc">Buraco negro interativo em WebGL2 com lente gravitacional e 3 presets visuais em tempo real.</p>
-            <div class="tags"><span class="tag">WebGL2</span><span class="tag">GLSL</span><span class="tag">Shader</span></div>
-            <a class="card-link" href="./buraco-negro-glsl/">Abrir experiência →</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="thumb thumb-koi">
-            <span class="thumb-badge">Three.js + GLSL</span>
-          </div>
-          <div class="card-body">
-            <div class="card-title">Lago de Carpas Zen 3D</div>
-            <p class="card-desc">Lago interativo em 3D com shader de água, carpas animadas, troca de clima e resposta ao clique.</p>
-            <div class="tags"><span class="tag">Three.js</span><span class="tag">GLSL</span><span class="tag">3D</span></div>
-            <a class="card-link" href="./lago-carpas-3d/">Abrir experiência →</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="thumb">
-            <img src="./cafeteria-brasa-grao/img/Portfolio_Site_CafeCroissant_Hero_V1.jpg" alt="Brasa & Grão" />
-            <span class="thumb-badge">Landing Page</span>
-          </div>
-          <div class="card-body">
-            <div class="card-title">Brasa &amp; Grão</div>
-            <p class="card-desc">Cafeteria &amp; padaria artesanal com direção editorial, fotografia hero 16:9 e layout responsivo.</p>
-            <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Editorial</span></div>
-            <a class="card-link" href="./cafeteria-brasa-grao/">Abrir site →</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="thumb">
-            <img src="./barbearia-ph/img/demo_barbearia_hero.webp" alt="Barbearia Prumo" />
-            <span class="thumb-badge">Site Completo</span>
-          </div>
-          <div class="card-body">
-            <div class="card-title">Barbearia Prumo</div>
-            <p class="card-desc">Site institucional com vitrine de cortes, equipe de barbeiros e assets otimizados em WebP.</p>
-            <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">WebP</span></div>
-            <a class="card-link" href="./barbearia-ph/">Abrir site →</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="videos">
-      <div class="section-head">
-        <h2>Motion Design &amp; Vídeos</h2>
-        <span class="section-note">Renders finais em MP4</span>
-      </div>
-
-      <div class="video-grid">
-        <div class="video-card">
-          <video controls preload="metadata" src="./videos/Portfolio_Video_ShowreelMotionDesign_16x9_V1.mp4"></video>
-          <div class="card-title">Showreel Motion Design (15s)</div>
-          <p class="card-desc">5 cenas (hook, craft, depth, rhythm, signature) em 1080p 30fps.</p>
-        </div>
-
-        <div class="video-card">
-          <video controls preload="metadata" src="./videos/Portfolio_Video_FilmeBrasaGrao_16x9_V1.mp4"></video>
-          <div class="card-title">Filme Brasa &amp; Grão (16:9)</div>
-          <p class="card-desc">Peça cinematográfica para cafeteria &amp; padaria artesanal.</p>
-        </div>
-
-        <div class="video-card">
-          <video controls preload="metadata" src="./videos/Portfolio_Video_CinemaAuraSerum_Reels_1080x1920_V1.mp4"></video>
-          <div class="card-title">Cinema Aura Serum (Reels)</div>
-          <p class="card-desc">Formato vertical 1080x1920 com direção visual cinematográfica.</p>
-        </div>
-
-        <div class="video-card">
-          <video controls preload="metadata" src="./videos/Portfolio_Video_ReelSmashBurger_V1.mp4"></video>
-          <div class="card-title">Reel Smash Burger</div>
-          <p class="card-desc">Motion dinâmico focado em ritmo e produto.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="atualizacoes">
-      <div class="section-head">
-        <h2>Atualizações Recentes</h2>
-        <span class="section-note"><a href="./CHANGELOG.md" style="color:#ff7b59;text-decoration:none;">Ver CHANGELOG completo →</a></span>
-      </div>
-
-      <div class="updates">
-        <div class="update-item">
-          <div class="update-date">2026-12-12</div>
-          <div class="update-text"><strong>Hub GitHub Pages &amp; Perfil</strong> — <span>publicação da página inicial, README e Changelog do portfólio.</span></div>
-        </div>
-        <div class="update-item">
-          <div class="update-date">2026-12-10</div>
-          <div class="update-text"><strong>Showreel Motion Design (15s)</strong> — <span>render final 1920x1080 30fps com 5 cenas e contraste WCAG AA.</span></div>
-        </div>
-        <div class="update-item">
-          <div class="update-date">2026-12-09</div>
-          <div class="update-text"><strong>Horizonte de Eventos (GLSL)</strong> — <span>verificação nos 3 presets de cor em WebGL2.</span></div>
-        </div>
-        <div class="update-item">
-          <div class="update-date">2026-12-08</div>
-          <div class="update-text"><strong>Lago de Carpas 3D &amp; Brasa &amp; Grão</strong> — <span>shader de água em Three.js e hero 16:9 da cafeteria.</span></div>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <span>Rhuan · <a href="https://github.com/trabalhodelpapa-beep">github.com/trabalhodelpapa-beep</a></span>
-      <span>Atualizado em Dezembro de 2026</span>
-    </footer>
+<nav>
+  <b>Rhuan</b>
+  <div class="links">
+    <a class="h" href="#projetos">Projetos</a><a class="h" href="#destaques">Destaques</a><a class="h" href="#canal">Canal</a><a class="h" href="#motion">Motion</a><a class="h" href="#artes">Artes</a><a class="h" href="#conquistas">Conquistas</a><a href="#contato">Contato</a>
+    <button class="tgl" id="tgl" type="button" aria-label="Alternar tema claro e escuro">◐</button>
   </div>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <span class="sticker">Portfólio · dezembro de 2026</span>
+      <h1 id="h1">Eu construo produtos, software e jogos com IA.</h1>
+      <p class="lead">Um SaaS no ar, um produto digital à venda, jogos em desenvolvimento, um canal no YouTube, motion graphics e peças visuais para negócios do bairro. Tudo feito com IA e código, com processo documentado.</p>
+      <div class="cta">
+        <a class="btn" href="#projetos">Ver projetos</a>
+        <a class="btn w" href="#contato">Falar comigo</a>
+      </div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <figure class="c1"><img src="img/arte-pizza-lider.png" alt=""></figure>
+      <figure class="c2"><img src="img/arte-acai-100-limite.png" alt=""></figure>
+      <figure class="c3"><img src="img/kit-capa.png" alt=""></figure>
+      <span class="tag" id="ptag"></span>
+    </div>
+  </div>
+</header>
+
+<div class="strip" aria-label="Ferramentas que eu uso"><div class="track" id="strip"></div></div>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Em números</h2>
+    <p class="sub">Contagens tiradas dos meus registros, sem arredondar para cima.</p>
+    <div class="nums" id="nums"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="projetos">
+  <div class="wrap">
+    <h2>Projetos</h2>
+    <p class="sub">Filtre por tipo. Cada cartão mostra o que é e com o que foi feito.</p>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar projetos"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="destaques">
+  <div class="wrap">
+    <h2>Dois destaques</h2>
+    <p class="sub">O que está de pé e usável hoje.</p>
+
+    <div class="feat alt">
+      <div>
+        <span class="sticker" style="transform:rotate(-2deg)">SaaS no ar</span>
+        <h3 style="font-size:26px;margin-bottom:10px">Deu Green</h3>
+        <p class="sub">Controle financeiro pessoal e investimentos, publicado em deu-green.com.</p>
+        <div class="cs">
+          <div><b>Problema</b>Organizar gastos e carteira num só lugar</div>
+          <div><b>O que fiz</b>Frontend, API, pagamentos, planos e campanhas</div>
+          <div><b>Como</b>React, FastAPI, MongoDB Atlas, Stripe, Railway</div>
+        </div>
+        <a class="btn" href="https://deu-green.com">Abrir deu-green.com</a>
+      </div>
+      <div class="pl" style="align-content:center;gap:10px">
+        <i style="font-size:15px;padding:6px 14px">Plano grátis + planos pagos</i>
+        <i style="font-size:15px;padding:6px 14px">Login com JWT</i>
+        <i style="font-size:15px;padding:6px 14px">Checkout Stripe com cupom</i>
+        <i style="font-size:15px;padding:6px 14px">Mascote Cifrão em pixel art</i>
+        <i style="font-size:15px;padding:6px 14px">Backup diário em repositórios privados</i>
+      </div>
+    </div>
+
+    <div class="feat">
+      <img src="img/kit-capa.png" alt="Capa do Kit Criador com IA">
+      <div>
+        <span class="sticker" style="background:var(--lemon);transform:rotate(-2deg)">Produto digital</span>
+        <h3 style="font-size:26px;margin-bottom:10px">Kit Criador com IA</h3>
+        <p class="sub">30 prompts prontos em 6 blocos para ideia, roteiro, título, thumbnail, descrição e cortes de vídeo. Entrega em PDF e rotina semanal de postagem.</p>
+        <div class="cs">
+          <div><b>Do zero ao ar</b>Um dia, em 06/12/2026</div>
+          <div><b>Entrega</b>PDF na área de membros da Kiwify</div>
+          <div><b>Preço</b>R$ 19,90, pagamento único</div>
+        </div>
+        <div class="cta">
+          <a class="btn p" href="pagina-de-vendas.html">Ver a página de vendas</a>
+          <a class="btn w" href="https://pay.kiwify.com.br/tRJoUAF">Kiwify</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="canal">
+  <div class="wrap">
+    <div class="feat alt" style="margin-bottom:0">
+      <div>
+        <span class="sticker" style="transform:rotate(-2deg)">YouTube</span>
+        <h2 style="margin-bottom:10px">Canal Seu Mano RN</h2>
+        <p class="sub">Devlog, programação com IA e bastidores da criação dos meus jogos e produtos. Roteiro, voz clonada, edição por código e trilha: tudo produzido por mim e pelos meus agentes.</p>
+        <div class="cta" style="margin-top:14px"><a class="btn" href="https://www.youtube.com/results?search_query=Seu+Mano+RN">Ver o canal no YouTube</a></div>
+      </div>
+      <div class="eps" style="margin:0;grid-template-columns:repeat(2,minmax(0,1fr))" id="eps"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="motion">
+  <div class="wrap">
+    <h2>Motion graphics e gameplay</h2>
+    <p class="sub">Filmes de marca e trechos curtos dos vídeos que editei, estes em loop e sem som. Os vídeos completos estão no canal.</p>
+    <div class="grp" id="filmes"><h3>Filmes de marca <i>amostra</i></h3><p class="sub">Filmes curtos com som para marcas fictícias: garrafa térmica, sérum facial, hamburgueria e cafeteria.</p>
+      <div class="films">
+        <figure><a href="https://claude.ai/artifact/LwtBsezpVnGpjV6m9Qe9RW"><img src="img/lumivo-poster.jpg" alt="Filme da garrafa térmica LUMIVO" style="display:block;width:100%;aspect-ratio:9/16;object-fit:cover"></a><figcaption>LUMIVO · assistir ↗</figcaption></figure>
+        <figure><video src="video/filme-aura.mp4" poster="img/filme-aura.jpg" controls playsinline preload="none" aria-label="Filme do sérum facial AURA"></video><figcaption>AURA · sérum facial</figcaption></figure>
+        <figure><video src="video/filme-smash.mp4" poster="img/filme-smash.jpg" controls playsinline preload="none" aria-label="Reel da hamburgueria Brutal Smash"></video><figcaption>Brutal Smash · hamburgueria</figcaption></figure>
+        <figure class="wide"><video src="videos/Portfolio_Video_ShowreelMotionDesign_16x9_V1.mp4" controls playsinline preload="metadata" aria-label="Showreel de motion design"></video><figcaption>Showreel de motion design</figcaption></figure>
+        <figure class="wide"><video src="video/filme-brasa.mp4" poster="img/filme-brasa.jpg" controls playsinline preload="none" aria-label="Filme da cafeteria Brasa e Grão"></video><figcaption>Brasa &amp; Grão · cafeteria</figcaption></figure>
+      </div></div>
+    <div class="grp"><h3>Roulette Heroes <i>jogo</i></h3><p class="sub">Animações com texto, números e interface do jogo. Um arquivo HTML, 43 testes automáticos, 83 armas.</p><div class="mv w" id="mv-rh"></div></div>
+    <div class="grp"><h3>Deu Green <i>app</i></h3><p class="sub">Vídeos verticais para Reels e TikTok, com destaques de tela e legendas animadas.</p><div class="mv v" id="mv-dg"></div></div>
+    <div class="grp"><h3>Fin: The Stray Slayer <i>jogo</i></h3><p class="sub">Gameplay das 15 formas do Fin e das habilidades da linha Imperial.</p><div class="mv w" id="mv-fin"></div></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="artes">
+  <div class="wrap">
+    <h2>Artes e vídeos para negócios locais</h2>
+    <p class="sub">Amostras de conceito para lanchonetes, açaís, barbearias e pet shops. Toque numa arte para ampliar e ler a legenda do post.</p>
+    <div class="gal" id="gal"></div>
+    <div class="vids">
+      <video src="video/video-barbearia-ph.mp4" controls muted loop playsinline preload="metadata" aria-label="Vídeo de amostra da Barbearia PH"></video>
+      <video src="video/video-douglas-moreira.mp4" controls muted loop playsinline preload="metadata" aria-label="Vídeo de amostra da barbearia Douglas Moreira"></video>
+      <video src="video/video-spaco-dog.mp4" controls muted loop playsinline preload="metadata" aria-label="Vídeo de amostra do Espaço Dog"></video>
+      <video src="video/video-acai-100-limite.mp4" controls muted loop playsinline preload="metadata" aria-label="Vídeo de amostra do Açaí 100 Limite"></video>
+      <video src="video/video-barbearia-dias.mp4" controls muted loop playsinline preload="metadata" aria-label="Vídeo de amostra da Barbearia Dias"></video>
+      <video src="video/video-hot-dog-ab.mp4" controls muted loop playsinline preload="metadata" aria-label="Vídeo de amostra do Hot Dog AB"></video>
+      <video src="video/video-styllus-pets.mp4" controls muted loop playsinline preload="metadata" aria-label="Vídeo de amostra da Styllu's Pets"></video>
+    </div>
+    <p class="sub" style="margin-top:12px">Vídeos animados de 7 segundos em 1080x1350 (Reels e Stories).</p>
+    <div class="grp"><h3>Modelos genéricos <i>exemplo</i></h3><p class="sub">Pontos de partida com nome e telefone fictícios, para trocar pelos do seu negócio.</p><div class="gal" id="gal-ex" style="margin-top:14px"></div></div>
+    <p class="note">As peças são amostras de conceito, com selo AMOSTRA, e não trabalhos contratados. Servem como exemplo do que posso fazer pelo seu negócio.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="conquistas">
+  <div class="wrap">
+    <h2>Conquistas</h2>
+    <p class="sub">Marcos com data. Role a página e eles acendem.</p>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contato">
+  <div class="wrap">
+    <div>
+      <h2>Quer algo parecido para o seu negócio?</h2>
+      <p>Faço artes, motion graphics, vídeos curtos, páginas de venda, produtos digitais e pequenos sistemas. Me chame no Instagram e diga o que você precisa.</p>
+    </div>
+    <div class="ticket">
+      <a class="btn" href="https://www.instagram.com/rhuan_rhuan1/">Instagram @rhuan_rhuan1</a>
+      <a class="btn p" href="https://www.youtube.com/results?search_query=Seu+Mano+RN">Canal Seu Mano RN no YouTube</a>
+      <a class="btn w" href="https://pay.kiwify.com.br/tRJoUAF">Comprar o Kit Criador</a>
+      <a class="btn w" href="https://deu-green.com">Conhecer o Deu Green</a>
+    </div>
+  </div>
+</section>
+
+<footer>Portfólio do Rhuan. Números e datas vêm dos registros dos projetos; nada de vendas ou clientes foi inventado.</footer>
+<div id="lb"><img alt=""><p></p></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* tema */
+$('tgl').onclick=()=>{const r=document.documentElement,d=matchMedia('(prefers-color-scheme: dark)').matches;const cur=r.dataset.theme||(d?'dark':'light');r.dataset.theme=cur==='dark'?'light':'dark';};
+
+/* faixa */
+const tools=['Claude Code','Antigravity / Gemini','Ollama','OmniRoute','React','FastAPI','Python','TypeScript','Phaser','Remotion','Stripe','Railway','MongoDB','Obsidian','GitHub','Kiwify'];
+$('strip').innerHTML=[...tools,...tools].map(t=>`<span>${esc(t)}</span>`).join('');
+
+/* números */
+
+/* projetos */
+const cats=[['all','Todos'],['produto','Produtos'],['software','Software'],['web','Sites e demos ao vivo'],['jogo','Jogos'],['auto','Automação e IA'],['arte','Motion e arte']];
+const P=[
+ ['SaaS · no ar','Deu Green','Controle financeiro pessoal e investimentos. Frontend React, backend FastAPI no Railway com MongoDB Atlas, pagamentos Stripe, login JWT, plano grátis e planos pagos.','software produto',['React 19','FastAPI','MongoDB','Stripe'],'https://deu-green.com','deu-green.com'],
+ ['Produto digital','Kit Criador com IA','30 prompts em 6 blocos para roteiro, título, thumbnail e descrição de vídeos. PDF, capa e página de vendas feitos por código.','produto',['Kiwify','PDF','Copywriting','R$ 19,90'],'https://pay.kiwify.com.br/tRJoUAF','Ver na Kiwify'],
+ ['Site · demonstração','Barbearia Prumo','Site de uma barbearia fictícia com agendamento: combo de serviços, horários livres por barbeiro, mensagem pronta para o WhatsApp, remarcar e cancelar.','software web',['HTML/JS','Agendamento','Fotos por IA'],'barbearia-ph/','Abrir demonstração'],
+ ['Jogo · TypeScript','Spiral Realms','Autobattler com pacotes de cartas e sobrevivência estilo bullet-heaven em pixel art 16-bit. Arte e áudio gerados por código.','jogo',['Phaser 3','Vite','TS strict','Playwright'],'',''],
+ ['Demo ao vivo · WebGL2','Horizonte de Eventos','Simulação de buraco negro em tempo real com lente gravitacional e 3 presets de cor.','web',['WebGL2','GLSL'],'buraco-negro-glsl/','Abrir demo'],
+ ['Demo ao vivo · 3D','Lago de Carpas Zen','Cenário 3D com shader de água, carpas animadas, troca de clima e resposta ao clique.','web',['Three.js','GLSL'],'lago-carpas-3d/','Abrir demo'],
+ ['Demo ao vivo · landing page','Brasa & Grão','Página de uma cafeteria fictícia com direção de arte e foto de topo gerada por IA.','web',['HTML','CSS','JS'],'cafeteria-brasa-grao/','Abrir página'],
+ ['Social media · amostra','Galeria de posts e carrossel','Posts para negócios fictícios, com estratégia e copy.','arte web',['1080x1350','Copywriting'],'posts/Portfolio_Posts_GaleriaVisual_V1.html','Ver a galeria'],
+ ['App · em desenvolvimento','Apolo','Assistente estilo Jarvis para celular e PC, com segundo cérebro em Obsidian. Código privado.','software auto',['Android','PC','IA'],'',''],
+ ['App · desktop','Estúdio de Mídia','App para Windows que reúne criação de mídia, edição de vídeo, referências e gestão de skills.','software auto',['Electron','ffmpeg','Ollama'],'',''],
+ ['Extensão · Chrome','ResumoVideosIA','Extensão e servidor local que coletam e resumem vídeos salvos do Instagram, YouTube e TikTok.','software auto',['Manifest V3','Python'],'',''],
+ ['Jogo · desktop','Fin: The Stray Slayer','Jogo executável com pipeline de sprites: guias de pose, prompts mestres, diagnóstico de nitidez e plano de correção documentados.','jogo',['Godot 4','Pixel art','15 formas'],'',''],
+ ['Automação','Escritório de IA','Time de agentes em 6 níveis, com quadro de cartões, roteador local sem custo de token, portaria de risco e busca semântica nos cofres de notas.','auto',['Claude','Ollama','OmniRoute','Python'],'',''],
+ ['Ferramenta','Biblioteca de Mídia e Estúdio de Edição ao Vivo','App que acha e cataloga arquivos por categoria e um painel de edição de vídeo em tempo real onde eu deixo pitacos e o agente aplica.','auto software',['Artefatos','DuckDB','Remotion'],'',''],
+ ['Skills','Kit com 50 skills para o Claude','Um SKILL.md roteador com 50 skills e 50 referências, empacotado em zip de 189,9 KB dentro dos limites do claude.ai.','auto',['Claude','Skills'],'',''],
+ ['Jogo · mobile e web','Roulette Heroes','Jogo de roleta com personagens sorteados e batalhas por turnos, em um único arquivo HTML e app Android via Capacitor. 83 armas, 26 domínios e 43 testes automáticos com Playwright.','jogo',['HTML/JS','Capacitor','Playwright','Pixel art'],'https://github.com/trabalhodelpapa-beep/roulette-heroes-download','Baixar (Android e Windows)'],
+ ['Canal · YouTube','Seu Mano RN','Canal de devlog, programação com IA e bastidores de jogos e produtos digitais. Seis episódios produzidos, com voz clonada, edição por código e trilha própria.','auto',['YouTube','Remotion','Voz clonada','Roteiro'],'#canal','Ver episódios'],
+ ['Motion graphics','Animações do Deu Green e do Roulette Heroes','Vídeos curtos animados com texto, destaques de interface e gráficos para apresentar o app financeiro e o jogo, feitos com código.','auto arte',['Remotion','HyperFrames','Vídeo vertical'],'#motion','Ver os vídeos'],
+ ['Filmes de marca · amostra','LUMIVO, AURA, Brutal Smash e Brasa & Grão','Quatro filmes curtos com som para marcas fictícias, de produto 3D a hamburgueria e cafeteria.','arte',['3D','Vídeo vertical','Marca fictícia'],'#filmes','Ver os filmes']];
+
+const nums=[[1,'','SaaS no ar'],[P.length,'','projetos mostrados'],[6,'','episódios do canal produzidos'],[15,'','formas jogáveis no Fin'],[45,'~','agentes no Escritório de IA']];
+$('nums').innerHTML=nums.map(n=>`<div class="num"><b data-to="${n[0]}" data-p="${n[1]}">${n[1]}${n[0]}</b><span>${esc(n[2])}</span></div>`).join('');
+const count=el=>{const to=+el.dataset.to,p=el.dataset.p;if(reduce){return;}let t0=null;const f=ts=>{t0??=ts;const k=Math.min(1,(ts-t0)/1100);const e=1-Math.pow(1-k,3);el.textContent=p+Math.round(to*e).toLocaleString('pt-BR');if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('b[data-to]').forEach(count);io.unobserve(e.target);}}),{threshold:.3});
+io.observe($('nums'));
+let flt='all';
+const drawChips=()=>{$('chips').innerHTML=cats.map(c=>`<button type="button" class="chip" data-f="${c[0]}" aria-pressed="${c[0]===flt}">${c[1]}</button>`).join('');};
+const drawGrid=()=>{$('grid').innerHTML=P.map((p,i)=>`<article class="card${i%5<4?' t'+(i%5):''}"${flt==='all'||p[3].includes(flt)?'':'hidden'} data-c="${p[3]}"><div class="k"><span>${esc(p[0])}</span><span>${String(i+1).padStart(2,'0')}</span></div><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p><div class="pl">${p[4].map(x=>`<i>${esc(x)}</i>`).join('')}</div>${p[5]?`<a class="go" href="${p[5]}">${esc(p[6])} ↗</a>`:''}</article>`).join('');
+ document.querySelectorAll('#grid .card[hidden]').forEach(c=>c.classList.add('hide'));};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;flt=b.dataset.f;drawChips();drawGrid();$('ptag').textContent=P.length+' projetos';});
+drawChips();drawGrid();$('ptag').textContent=P.length+' projetos';
+
+/* galeria */
+const art=[['pizza-lider','Pizza Líder · Natal'],['acai-100-limite','Açaí 100 Limite · verão'],['hot-dog-ab','Hot Dog AB · Natal'],['barbearia-ph','Barbearia PH · festas'],['douglas-moreira','Douglas Moreira Barber Coffee'],['spaco-dog','Espaço Dog · pet shop'],['styllus-pets','Styllu\'s Pets · pet shop'],['barbearia-dias','Barbearia Dias · fim de ano'],['gourmet-acai','Gourmet Açaí · verão'],['torres-burguer','Torres Burguer · Natal']];
+/* legendas prontas para o post de cada arte */
+const leg={
+'pizza-lider':'A ceia já tem sobremesa. Falta a pizza.\nEste Natal, deixe o forno com a gente e aproveite a família. Delivery pelo (31) 3393-1850.\n#PizzaLíder #Pizza #Delivery #NatalEmContagem',
+'torres-burguer':'Ceia diferente este ano? Peça um artesanal.\nHambúrguer e hot dog pra quem quer fugir do peru. Peça online ou no WhatsApp (31) 99662-6161.\n#TorresBurguer #HamburguerArtesanal #NatalEmContagem',
+'gourmet-acai':'Esse calor pede uma coisa só.\nMonte o seu com frutas, leite em pó e granola, do jeito que você gosta. Peça pelo cardápio online.\n#GourmetAçaí #Açaí #Verão',
+'acai-100-limite':'As férias começaram, e o calor também.\nAçaí e sorvete pra refrescar, com o copo montado do seu jeito. Peça pelo (31) 3353-2302.\n#Açaí100Limite #Açaí #Sorvete #Verão',
+'hot-dog-ab':'Natal com a família toda pede comida que agrada todo mundo.\nCachorro-quente caprichado pra dividir na ceia. Peça pelo cardápio online ou no (31) 99475-6850.\n#HotDogAB #CachorroQuente #NatalEmContagem',
+'barbearia-dias':'Dezembro lota a agenda. Garanta seu horário agora.\nTesoura, degradê e cabelo longo, pra chegar às festas no capricho. Agende pelo link online.\n#BarbeariaDias #Barbearia #CorteMasculino',
+'barbearia-ph':'Não deixe o corte das festas pra última hora.\nNavalhado, social ou militar, sem pressa e do jeito que você pediu. Chame no WhatsApp (31) 97302-4943.\n#BarbeariaPH #Barbearia #Navalhado',
+'douglas-moreira':'Corte, barba e um café enquanto você espera.\nAgenda aberta pras festas de fim de ano. Garanta seu horário pelo (31) 98642-9963.\n#DouglasMoreira #BarberCoffee #Barbearia',
+'styllus-pets':'Seu pet também vai aparecer nas fotos de Natal.\nBanho caprichado pra ele chegar cheiroso e bem cuidado às festas. Agende pelo (31) 3395-0689.\n#StyllusPets #BanhoETosa #PetShop',
+'spaco-dog':'Presente de Natal pro seu pet: saúde em dia.\nBanho, tosa e veterinário no mesmo lugar. Agende o check-up pelo (31) 3393-2523.\n#SpaçoDog #PetShop #Veterinário'};
+const ex=[['pagina-barbearia','Página de barbearia'],['natal-lanchonete','Post de Natal · lanchonete'],['natal-petshop','Post de Natal · pet shop']];
+const figs=(arr,pre,l)=>arr.map(a=>`<figure><button type="button" data-src="img/${pre}-${a[0]}.png" data-leg="${esc(l[a[0]]||'')}" aria-label="Ampliar ${esc(a[1])}"><img src="img/${pre}-${a[0]}.png" alt="${esc(a[1])}" loading="lazy"></button><figcaption>${esc(a[1])}</figcaption></figure>`).join('');
+$('gal').innerHTML=figs(art,'arte',leg);
+$('gal-ex').innerHTML=figs(ex,'exemplo',{});
+const lb=$('lb');
+['gal','gal-ex'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lb.querySelector('img').src=b.dataset.src;lb.querySelector('p').textContent=b.dataset.leg;lb.style.display='flex';}));
+lb.onclick=()=>{lb.style.display='none';};
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.style.display='none';});
+
+/* linha do tempo */
+const tl=[['06/12/2026','Kit de 50 skills pronto para o claude.ai','Roteador único, 50 referências, 189,9 KB.'],['06/12/2026','Produto à venda e 5 propostas no 99Freelas','Kit na Kiwify; propostas de nome de marca, planner, tradução, mídia kit e estratégia de infoproduto. Mais 10 artes e 7 vídeos em uma noite.'],['02 e 03/12/2026','Estúdio de Edição ao Vivo e pendrive ACERVO','Edição de vídeo acompanhada em tempo real e acervo central de mídia com espelho dos cofres.'],['30/11/2026','Fin com 15 formas jogáveis','15 animações em cada forma, 19 tipos de inimigo com sprite e modo de teste com seletor das formas.'],['24 e 25/11/2026','Estreia do canal Seu Mano RN','Episódio 01 de apresentação (11m55s) e episódio 02 sobre o Roulette Heroes, com a voz clonada do Rhuan.'],['25/11/2026','Escritório de IA com roteador local','Troquei um agente que custava cerca de 15 mil tokens por chamada por um hook de regras fixas, de cerca de 20 tokens.'],['03/11/2026','Black Friday do Deu Green','Cupom de 40% no Stripe, campanhas de e-mail e lote de posts com o mascote.'],['21/10/2026','Plano grátis e 6 novas abas no Deu Green','Reserva de emergência, dívidas, contas a pagar, aposentadoria, imposto de renda e desafios.'],['09 e 10/09/2026','Deu Green no ar','Backend no Railway com MongoDB Atlas, código e dump diário em repositórios privados.']];
+$('tl').innerHTML=tl.map(t=>`<div class="it"><time>${esc(t[0])}</time><b>${esc(t[1])}</b><p>${esc(t[2])}</p></div>`).join('');
+const its=[...document.querySelectorAll('.tl .it')];
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');}),{threshold:.4});
+its.forEach(i=>io2.observe(i));
+
+
+/* canal e motion */
+const eps=[['01','Apresentação','11m55s'],['02','Roulette Heroes','9m04s'],['03','Fin: The Stray Slayer',''],['04','Fin e as 15 formas',''],['05','Roulette Heroes, eco','7m08s'],['06','O segredo dos jogos indie','']];
+$('eps').innerHTML=eps.map(e=>`<div class="ep" style="box-shadow:4px 4px 0 var(--shadow)"><b>${e[0]}</b><span>${esc(e[1])}</span>${e[2]?`<small>${e[2]}</small>`:''}</div>`).join('');
+const mv=(id,arr)=>{$(id).innerHTML=arr.map(a=>`<figure><video src="video/${a[0]}.mp4" muted loop playsinline preload="none" aria-label="${esc(a[1])}"></video><figcaption>${esc(a[1])}</figcaption></figure>`).join('');};
+mv('mv-rh',[['roulette-motion-tiktok','Vídeos de roleta no TikTok'],['roulette-motion-arquivo-unico','É um arquivo único'],['roulette-motion-43-testes','43 testes automáticos'],['roulette-motion-batalha','Batalha e campanha']]);
+mv('mv-dg',[['deugreen-motion-oquee','O que é o Deu Green'],['deugreen-motion-dashboard','Dashboard'],['deugreen-motion-metas','Metas'],['deugreen-motion-indicadores-cripto','Indicadores de cripto']]);
+mv('mv-fin',[['fin-gameplay-15-formas','Desfile das 15 formas'],['fin-gameplay-imperiais','Habilidades Imperiais']]);
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';if(!reduce)v.play().catch(()=>{});}else v.pause();}),{threshold:.35});
+document.querySelectorAll('.mv video').forEach(v=>vio.observe(v));
+
+/* entrada do topo */
+if(window.gsap&&!reduce){
+ const h=$('h1');h.innerHTML=h.textContent.split(' ').map(w=>`<span style="display:inline-block">${esc(w)}</span>`).join(' ');
+ gsap.from('#h1 span',{y:40,opacity:0,duration:.6,stagger:.05,ease:'back.out(1.6)'});
+ gsap.from('.collage figure',{y:50,opacity:0,rotate:0,duration:.8,stagger:.12,delay:.2,ease:'power3.out'});
+ gsap.from('.collage .tag',{scale:0,duration:.5,delay:.9,ease:'back.out(2)'});
+}
+}
+</script>
 </body>
 </html>
